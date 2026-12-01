@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Compro ou Espero? Jogo de PC: compra agora ou espera</title>
+<meta name="description" content="Veja se vale comprar um jogo de PC agora ou esperar a promoção. Preços em reais nas lojas confiáveis, jogos grátis da semana e se roda no seu PC.">
+<meta name="theme-color" content="#090E13">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:title" content="Compro ou Espero?">
+<meta property="og:description" content="Jogo de PC: compra agora ou espera a promoção? Preços em reais, jogos grátis e se roda no seu PC.">
+<meta property="og:image" content="https://comproouespero.github.io/preview.png">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#090E13; --panel:#141A22; --panel2:#1E2630; --line:#28313D; --ink:#F1F4F7; --muted:#8E98A8;
+    --green:#3DF05C; --green-bg:rgba(61,240,92,.13); --lime:#B8F046; --lime-bg:rgba(184,240,70,.11);
+    --yellow:#FFC21A; --yellow-bg:rgba(255,194,26,.13); --blue:#FFC21A; --blue-bg:rgba(255,194,26,.11);
+    --red:#ff7a7a; --radius:14px;
+    --grad:linear-gradient(100deg,#3DF05C 0%,#B8F046 45%,#FFC21A 100%);
+  }
+  /* Fonte embutida no app (Inter, licença OFL): fica igual em qualquer celular */
+  @font-face{font-family:"Inter";src:url(fonts/Inter-Regular.otf) format("opentype");font-weight:400;font-display:block}
+  @font-face{font-family:"Inter";src:url(fonts/Inter-SemiBold.otf) format("opentype");font-weight:500 600;font-display:block}
+  @font-face{font-family:"Inter";src:url(fonts/Inter-Bold.otf) format("opentype");font-weight:700;font-display:block}
+  @font-face{font-family:"Inter";src:url(fonts/Inter-ExtraBold.otf) format("opentype");font-weight:800 900;font-display:block}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-style:normal;font-size:15px;line-height:1.4}
+  .wrap{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+  header h1{margin:0;font-size:24px;letter-spacing:-.02em}
+  header h1 span{color:var(--green)}
+  .salechip{display:inline-block;margin-top:8px;padding:6px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .salechip b{color:var(--ink)}
+  .salechip.live{border-color:var(--yellow);color:var(--yellow)}
+  .search{display:flex;gap:8px;margin-top:16px}
+  input,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 13px;width:100%}
+  input:focus,select:focus{outline:2px solid var(--green);outline-offset:-1px}
+  button{font:inherit;cursor:pointer;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;white-space:nowrap}
+  button:active{transform:scale(.98)}
+  .primary{background:var(--green);color:#0d1a12;border-color:var(--green);font-weight:700}
+  .ghost{background:transparent;border-color:transparent;color:var(--muted)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .results{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .res{display:flex;align-items:center;gap:10px;padding:9px 10px;border-bottom:1px solid var(--line)}
+  .res:last-child{border-bottom:none}
+  .res img{width:92px;height:34px;object-fit:cover;border-radius:6px;background:var(--panel2);flex:none}
+  .res .t{flex:1;min-width:0}
+  .res .t div:first-child{font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .res .t div:last-child{font-size:12px;color:var(--muted)}
+  .res button{padding:8px 12px;flex:none}
+  .summary{display:flex;gap:8px;margin:18px 0 6px;flex-wrap:wrap}
+  .pill{font-size:13px;padding:5px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+  .pill b{color:var(--ink)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-top:12px;overflow:hidden}
+  .card .top{display:flex;gap:12px;padding:12px}
+  .card img{width:120px;height:45px;object-fit:cover;border-radius:8px;background:var(--panel2);flex:none}
+  .card .name{font-weight:700;line-height:1.25}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--panel2);color:var(--muted)}
+  .tag.gp{background:var(--blue-bg);color:var(--blue)}
+  .verdict{margin:0 12px;padding:10px 12px;border-radius:12px;font-size:14px}
+  .verdict .v{font-weight:800;font-size:16px;letter-spacing:.01em}
+  .verdict.buy{background:var(--green-bg)} .verdict.buy .v{color:var(--green)}
+  .verdict.buy2{background:var(--lime-bg)} .verdict.buy2 .v{color:var(--lime)}
+  .verdict.wait{background:var(--yellow-bg)} .verdict.wait .v{color:var(--yellow)}
+  .verdict.gp{background:var(--blue-bg)} .verdict.gp .v{color:var(--blue)}
+  .verdict.loading{background:var(--panel2);color:var(--muted)}
+  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;padding:10px 12px 0}
+  .price .val .disc{display:block;width:max-content;margin:3px 0 0}
+  .price{background:var(--panel2);border-radius:10px;padding:8px 9px;min-width:0}
+  .price .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .price .val{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+  .price .sub{font-size:12px;color:var(--muted)}
+  .disc{display:inline-block;font-size:12px;font-weight:700;color:#0d1a12;background:var(--green);border-radius:6px;padding:0 5px;margin-left:4px}
+  .verdict.big{padding:12px 13px}
+  .verdict.big .v{font-size:17px}
+  .verdict .rline{margin-top:6px;font-size:15px}
+  .verdict .rsave{color:var(--green);font-weight:700;margin-top:2px}
+  .verdict .why{margin-top:8px;font-size:13.5px;color:var(--ink);opacity:.9}
+  .verdict .why p{margin:4px 0}
+  .verdict .cta{margin-top:10px;width:100%}
+  .blabel{margin-top:6px;font-size:13px;color:var(--ink)}
+  .blabel.warn{color:var(--yellow)}
+  .blabel.small{margin:0;padding:0 10px 8px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+  .blabel.small.warn{color:var(--yellow)}
+  .more{background:none;border:none;padding:2px 0;color:var(--blue);font-size:12.5px;text-decoration:underline}
+  .help{margin:0 10px 10px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:13px;line-height:1.45}
+  .help p{margin:5px 0} .help code{background:var(--panel2);padding:1px 4px;border-radius:4px}
+  .shops{display:flex;flex-direction:column;gap:6px;padding:12px 12px 0}
+  .sect{font-weight:700;font-size:14px} .sect span{font-weight:400;color:var(--muted);font-size:12px}
+  .normal{font-size:12.5px;color:var(--muted);margin-bottom:2px}
+  .normal b{color:var(--ink)}
+  .shop{background:var(--panel2);border:1px solid transparent;border-radius:10px}
+  .shop.best{border-color:var(--green)}
+  .shoptop{display:grid;grid-template-columns:1fr auto;gap:1px 10px;align-items:center;text-align:left;background:none;border:none;border-radius:10px;padding:8px 10px 4px;width:100%;white-space:normal}
+  .shop .sn{font-weight:700;font-size:14px}
+  .shop .sn small{font-weight:700;color:var(--green);font-size:11px;margin-left:6px;text-transform:uppercase;letter-spacing:.04em}
+  .shop .sp{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;font-size:15px}
+  .shop .sd{font-size:12px;color:var(--muted)} .shop .sd.ok{color:var(--green)}
+  .shop .sr{font-size:12px;color:var(--blue);text-align:right}
+  .res .t .best{color:var(--green)}
+  .acts{display:flex;gap:8px;padding:10px 12px 12px;flex-wrap:wrap}
+  .acts button{padding:8px 12px;font-size:14px}
+  .empty{text-align:center;color:var(--muted);padding:34px 16px;border:1px dashed var(--line);border-radius:var(--radius);margin-top:18px}
+  .empty b{color:var(--ink)}
+  .banner{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--yellow-bg);color:var(--yellow);font-size:13px}
+  .ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;display:inline-block}
+  header .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .iconbtn{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px;line-height:0;color:var(--ink)}
+  .iconbtn .ic{width:22px;height:22px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:2px;vertical-align:0}
+  .dot.g{background:var(--green)} .dot.y{background:var(--yellow)} .dot.b{background:var(--blue)}
+  .c-ok{color:var(--green)} .c-key{color:var(--lime)} .c-plat{color:var(--blue)} .c-warn{color:var(--yellow)}
+  .verdict .v .ic{width:1.05em;height:1.05em;margin-right:3px}
+  .linkbtn{white-space:normal;text-align:center;justify-content:center;max-width:100%;background:none;border:none;padding:6px 0;color:var(--blue);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .tip{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--panel2);font-size:13px;color:var(--muted);text-align:left;display:flex;gap:10px;align-items:flex-start}
+  .tip .ic{color:var(--blue);margin-top:1px}
+  #ptr{position:fixed;left:50%;top:-50px;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;z-index:30;color:var(--green);transition:top .15s}
+  #ptr.go .ic{animation:s 1s linear infinite}
+  .sharenote{display:flex;gap:8px;align-items:center;color:var(--blue)}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:10}
+  .overlay.open{display:flex}
+  .sheet{background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px 22px;width:100%;max-width:720px;max-height:88vh;overflow:auto}
+  .sheet h2{margin:0 0 10px;font-size:19px}
+  .sheet p{color:var(--muted);font-size:14px;margin:8px 0}
+  label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+  .check{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px}
+  .check input{width:22px;height:22px;accent-color:var(--green)}
+  .bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:12px}
+  .bar div{height:100%;width:0;background:var(--green);transition:width .3s}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;max-width:90%}
+  .toast.show{opacity:1}
+  .small{font-size:12px;color:var(--muted)}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--muted);border-top-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-1px}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .tabs{display:flex;gap:6px;margin:14px 0 4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px}
+  .tabs button{flex:1;background:none;border:none;border-radius:10px;padding:9px 6px;color:var(--muted);font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+  .tabs button.on{background:var(--panel2);color:var(--ink)}
+  .tabs .badge{background:var(--grad);color:#0B1205;border-radius:999px;font-size:11px;padding:1px 7px;font-weight:800}
+  .fsec{font-weight:800;margin:16px 2px 8px;display:flex;align-items:center;gap:8px}
+  .free{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:12px}
+  .free .fimg{aspect-ratio:16/9;background:var(--panel2) center/cover no-repeat}
+  .free .fbody{padding:12px 13px}
+  .free .ft{font-weight:800;font-size:16px}
+  .free .fs{font-size:13px;color:var(--muted);margin-top:3px}
+  .free .fs b{color:var(--green)}
+  .free .fv{font-size:12.5px;color:var(--muted);margin-top:2px} .free .fv s{opacity:.8}
+  .free .blabel{margin-top:6px}
+  .free button{width:100%;margin-top:10px}
+  .free.soon .fimg{filter:grayscale(.5) brightness(.75)}
+  .runline{margin:12px 12px 0;padding:12px 13px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel2)}
+  .runline .rhead{display:flex;align-items:center;gap:11px}
+  .runline .rhead > .ic, .runline .rhead > .spin{width:34px;height:34px;flex:none}
+  .runline .rk{font-size:11.5px;font-weight:800;letter-spacing:.07em;color:var(--muted)}
+  .runline .rt{font-size:19px;font-weight:800;line-height:1.15;margin-top:1px}
+  .runline .rsub{font-size:13.5px;color:var(--ink);opacity:.9;margin-top:8px}
+  .runline .rfoot{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .runline .rfoot .more{margin-left:auto}
+  .runline.good{border-color:var(--green);background:linear-gradient(135deg,rgba(61,240,92,.16),rgba(61,240,92,.04))}
+  .runline.good .rt,.runline.good .rhead>.ic{color:var(--green)}
+  .runline.min{border-color:var(--yellow);background:linear-gradient(135deg,rgba(255,194,26,.16),rgba(255,194,26,.04))}
+  .runline.min .rt,.runline.min .rhead>.ic{color:var(--yellow)}
+  .runline.low{border-color:var(--red);background:linear-gradient(135deg,rgba(255,122,122,.16),rgba(255,122,122,.04))}
+  .runline.low .rt,.runline.low .rhead>.ic{color:var(--red)}
+  .runline.unknown .rt,.runline.loading .rt,.runline.unknown .rhead>.ic{color:var(--muted)}
+  .runline.nopc{background:linear-gradient(var(--panel2),var(--panel2)) padding-box,var(--grad) border-box;border:1.5px solid transparent}
+  .runline.nopc .rhead>.ic{color:var(--green)}
+  .runline.nopc .cta{width:100%;margin-top:10px}
+  .upbtn{width:100%;margin-top:10px;background:var(--panel);border:1.5px solid currentColor;color:inherit;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
+  .runline.low .upbtn{color:var(--red)} .runline.min .upbtn{color:var(--yellow)}
+  .upbtn.on{opacity:.8}
+  .upbox{margin-top:10px;color:var(--ink)}
+  .ckbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+  .ckt{font-size:15px;margin-bottom:4px}
+  .ckrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .ckrow:first-of-type{border-top:none}
+  .ckrow > .ic{width:24px;height:24px;flex:none}
+  .ckrow > div{flex:1;min-width:0}
+  .ckrow.ok > .ic,.ckrow.ok .ckst{color:var(--green)} .ckrow.no > .ic,.ckrow.no .ckst{color:var(--red)}
+  .ckst{font-size:11.5px;font-weight:800;letter-spacing:.06em}
+  .upsec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-top:8px}
+  .uph{font-weight:800;font-size:15px;display:flex;align-items:center;gap:7px;margin-bottom:4px}
+  .upopt{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+  .upn{font-weight:800;font-size:15.5px}
+  .upn .tag{font-size:11px;background:var(--green-bg);color:var(--green);border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:2px}
+  .upnote{background:var(--yellow-bg);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:4px}
+  .buy{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .buy button{padding:6px 11px;font-size:12.5px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-weight:600}
+  .reqt{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+  .reqt th{text-align:left;color:var(--muted);font-weight:600;padding:4px 6px 4px 0}
+  .reqt td{padding:5px 6px 5px 0;border-top:1px solid var(--line);vertical-align:top;color:var(--ink)}
+  .reqt td.no{color:var(--red)} .reqt td.ok{color:var(--green)}
+  .hwok{font-size:12.5px;margin:4px 2px 0;min-height:1.2em}
+  .hwsug{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .hwsug:empty{display:none}
+  .hwgrp{width:100%;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em;margin:6px 2px 0}
+  .hwgrp:first-child{margin-top:0}
+  .hwrow{display:flex;gap:8px;align-items:stretch}
+  .hwrow input{flex:1;min-width:0}
+  .hwrow .iconbtn{padding:0 13px;border-radius:12px}
+  .hwrow .iconbtn.on{border-color:var(--green);color:var(--green)}
+  .hwsug.full{display:flex;max-height:260px;overflow-y:auto;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+  .hwsug button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600}
+  .hwok.ok{color:var(--green)} .hwok.no{color:var(--yellow)}
+  /* ===== identidade do logo ===== */
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(70% 40% at 0% 0%,rgba(61,240,92,.20),transparent 70%),radial-gradient(70% 40% at 100% 100%,rgba(242,160,7,.17),transparent 70%)}
+  .wrap{position:relative;z-index:1}
+  header h1{display:flex;align-items:center;gap:10px}
+  header h1 img{width:38px;height:38px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+  header h1 .t{color:var(--ink)}
+  header h1 .t span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .primary{background:var(--grad);border:none;color:#0B1205}
+  .res button.add{background:var(--green);border-color:var(--green);color:#0B1205;font-weight:700}
+  .verdict.buy{background:linear-gradient(135deg,rgba(61,240,92,.17),rgba(61,240,92,.06))}
+  .verdict.wait{background:linear-gradient(135deg,rgba(255,194,26,.17),rgba(255,194,26,.05))}
+  .shop.best{background:linear-gradient(var(--panel2),var(--panel2)) padding-box,var(--grad) border-box;border:1.5px solid transparent}
+  .empty{position:relative;overflow:hidden;background:rgba(20,26,34,.55)}
+  .empty::before{content:"";position:absolute;inset:14px;
+    background:url(logo_bg.png) center/contain no-repeat;opacity:.2;pointer-events:none;z-index:0}
+  .empty > *{position:relative;z-index:1}
+  #installBar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;
+    background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  #installBar span{flex:1}
+  #installBar button{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+  #instOk{background:var(--grad);color:#0b1205}
+  #instX{background:transparent;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hrow"><h1><img src="logo_small.png" alt=""><span class="t">Compro ou <span>Espero?</span></span></h1>
+      <button class="iconbtn" id="btnCfg" aria-label="Ajustes"></button></div>
+    <div id="saleChip"></div>
+  </header>
+
+  <form class="search" id="searchForm" autocomplete="off">
+    <input id="q" placeholder="Buscar jogo para a sua lista…" enterkeyhint="search">
+    <button class="primary" type="submit">Buscar</button>
+  </form>
+  <div id="results"></div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="banner"></div>
+  <div id="freeView"></div>
+  <div id="summary" class="summary"></div>
+  <div id="list"></div>
+</div>
+
+<div id="ptr"></div>
+
+<div class="overlay" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const APP = typeof window.Android !== "undefined";
+// No site, o "Compartilhar" só funciona depois de adicionar à tela inicial (Android)
+const SHARE_OK = !APP && (matchMedia("(display-mode: standalone)").matches || navigator.standalone === true);
+const LS_STATE = "coe-state-v1", LS_CACHE = "coe-cache-v1";
+const H = 3600e3, DAY = 24*H;
+
+// Promoções oficiais da Steam anunciadas pela Valve (mesma lista do Notifier.java)
+const SALES = [
+  {name:"Promoção de Inverno da Steam",   start:"2026-12-17", end:"2027-01-04"},
+  {name:"Promoção de Primavera da Steam", start:"2027-03-18", end:"2027-03-25"},
+  {name:"Promoção de Verão da Steam",     start:"2027-06-24", end:"2027-07-08"},
+];
+const REGIONS = [["br","Brasil (R$)"],["us","Estados Unidos (US$)"],["pt","Portugal (€)"],["mx","México (MX$)"],["ar","Argentina (US$)"],["cl","Chile (CLP)"],["co","Colômbia (COP)"],["uk","Reino Unido (£)"],["de","Alemanha (€)"]];
+const STORE_FALLBACK = {"1":"Steam","2":"GamersGate","3":"Green Man Gaming","7":"GOG","11":"Humble Store","13":"Ubisoft Store","15":"Fanatical","21":"WinGameStore","23":"GameBillet","25":"Epic Games","27":"Gamesplanet","30":"IndieGala"};
+// Lojas conhecidas no Brasil (números das lojas no IsThereAnyDeal). As outras ficam ocultas.
+const ITAD = "https://api.isthereanydeal.com/";
+const SHOPS = {50:"Nuuvem",61:"Steam",16:"Epic Games",35:"GOG",48:"Microsoft Store",52:"EA",62:"Ubisoft Store",4:"Battle.net",37:"Humble",6:"Fanatical",36:"Green Man Gaming"};
+const SHOP_IDS = Object.keys(SHOPS).join(",");
+// Onde o jogo roda quando a loja não informa (lojas das próprias plataformas)
+const SHOP_DRM = {61:"Steam",16:"Epic",35:"GOG Galaxy",48:"Xbox app",52:"EA app",62:"Ubisoft Connect",4:"Battle.net"};
+const ISO = {br:"BR",us:"US",pt:"PT",mx:"MX",ar:"AR",cl:"CL",co:"CO",uk:"GB",de:"DE"};
+// Itens que aparecem na busca mas não são jogos (trilha sonora, assinaturas, livros de arte…)
+const NOT_GAME = new RegExp([
+  "soundtrack","\\bost\\b","trilha sonora","artbook","art book","season pass","passe de temporada","\\bgta\\+","gta plus","membership","subscription","assinatura",
+  "\\bdemo\\b","playtest","dedicated server","wallpaper","\\bsdk\\b",
+  "\\bpasse\\b","\\bpass\\b.*\\bseason\\b","\\btemporada\\s*\\d","\\bseason\\s*\\d","oferta de b[oô]nus","bonus offer","\\bb[oô]nus\\b.*\\b(pack|pacote|oferta)\\b",
+  "\\bmoedas\\b","virtual currency","\\b\\d[\\d.,]*\\s*(coins?|points?|pontos|vc|credits?|cr[eé]ditos)\\b","\\bvc\\b","\\b(coin|point|points|pontos) pack\\b",
+  "\\bpacote de\\b","\\bitem pack\\b","\\bcosmetic","\\bskin pack\\b","\\bupgrade\\b","\\bcurrency\\b"
+].join("|"), "i");
+const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+
+let state = {games:[], settings:{cc:"br", gamepass:false}, fx:null};
+let cache = {details:{}, steam:{}, gp:null, stores:null, fx:null, itad:{}, s2i:{}, free:null, req:{}};
+// Moeda de cada região da Steam (para converter os preços que vêm em dólar)
+const CUR = {br:["BRL","pt-BR"], us:["USD","en-US"], pt:["EUR","pt-PT"], mx:["MXN","es-MX"], ar:["USD","es-AR"], cl:["CLP","es-CL"], co:["COP","es-CO"], uk:["GBP","en-GB"], de:["EUR","de-DE"]};
+let busy = {details:false, steam:false, gp:false, itad:false, free:false};
+let tab = "list"; // "list" = minha lista, "free" = jogos grátis
+let offline = false;
+
+// ------------------------------------------------------------ ícones (desenhos de linha, mesma cor do texto)
+const IP = {
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  flame:'<path d="M12 3c.8 3 4.5 4.6 4.5 9.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.6c0-1.8.8-3 1.8-3.9.1 1.7.9 2.7 2 2.9-.4-2.8-.2-5.4.7-8.4z"/><path d="M7 21h10"/>',
+  cart:'<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3.5H5l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7.5H6"/>',
+  down:'<path d="M6 9l6 6 6-6"/>', up:'<path d="M6 15l6-6 6 6"/>', right:'<path d="M9 6l6 6-6 6"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',
+  key:'<circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l8.5-8.5M15.5 7.5l2 2M18 5l2 2"/>',
+  pad:'<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 12.5h4M9 10.5v4"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="17.5" cy="13.8" r=".9"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17h.01"/>',
+  gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8c-3.5 0-5-1.2-4.5-2.8C8 3.5 11 4.5 12 8zm0 0c3.5 0 5-1.2 4.5-2.8C16 3.5 13 4.5 12 8z"/>',
+  thumb:'<path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 1.7V10h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/>',
+  hour:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+  download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  refresh:'<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/>',
+  pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  x:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
+  wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.6 17.1a1.8 1.8 0 0 0 2.5 2.5l5.7-5.7a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.3-.6-.6-2.3z"/>',
+  chip:'<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+  mem:'<rect x="3" y="7" width="18" height="9" rx="1.5"/><path d="M7 10.5v2M11 10.5v2M15 10.5v2M6 16v3M10 16v3M14 16v3M18 16v3"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'
+};
+function icon(n, cls){ return `<svg class="ic ${cls||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n]||""}</svg>`; }
+
+// ------------------------------------------------------------ util
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("show"),2600); }
+function usd(n){ return "US$ " + Number(n).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function localCur(){ return CUR[state.settings.cc] || CUR.br; }
+function fxRate(){ const [code]=localCur(); if(code==="USD") return 1; return cache.fx && cache.fx.rates && cache.fx.rates[code] || null; }
+// Valor em dólar convertido para a moeda da região, com "≈" porque é estimativa pela cotação do dia
+function money(n){
+  const [code, loc] = localCur(), r = fxRate();
+  if(code==="USD" || !r) return {main: usd(n), sub: ""};
+  const v = Number(n)*r;
+  const big = v >= 1000;
+  const txt = v.toLocaleString(loc,{style:"currency",currency:code,minimumFractionDigits: big||code==="CLP"||code==="COP" ? 0 : 2, maximumFractionDigits: big||code==="CLP"||code==="COP" ? 0 : 2});
+  return {main: "≈ " + txt, sub: usd(n)};
+}
+function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function parseD(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
+function daysUntil(s){ return Math.round((parseD(s)-parseD(todayStr()))/DAY); }
+function fmtD(s){ const d=parseD(s); return d.getDate()+"/"+MESES[d.getMonth()]; }
+function norm(t){ return String(t||"").toLowerCase().replace(/[™®©]/g,"").replace(/\b(standard|deluxe|definitive|ultimate|complete|gold|goty|game of the year)\s+edition\b/g,"").replace(/\b(for windows|windows edition|pc edition|\(pc\)|pc)\b/g,"").replace(/[^a-z0-9]+/g,""); }
+
+// ------------------------------------------------------------ rede
+// No site, as lojas são consultadas pela "ponte" (Cloudflare), que guarda a chave e libera o acesso
+const PONTE = "https://comproouespero.eucomeu01.workers.dev/";
+const PONTE_HOSTS = /^https:\/\/(api\.isthereanydeal\.com|api\.steampowered\.com|store\.steampowered\.com|steamcommunity\.com|store-site-backend-static-ipv4\.ak\.epicgames\.com|catalog\.gamepass\.com|displaycatalog\.mp\.microsoft\.com|www\.cheapshark\.com|open\.er-api\.com)\//;
+function viaPonte(url){ return PONTE_HOSTS.test(url) ? PONTE + "?u=" + encodeURIComponent(url) : url; }
+const pending = {};
+let reqSeq = 0;
+window.__httpDone = function(id, code, body){ const p=pending[id]; if(!p) return; delete pending[id]; p({code, body}); };
+function rawGet(url){
+  if(APP){
+    return new Promise(res=>{ const id="r"+(++reqSeq); pending[id]=res; window.Android.http(id, url);
+      setTimeout(()=>{ if(pending[id]){ delete pending[id]; res({code:-1, body:"timeout"}); } }, 30000); });
+  }
+  return fetch(viaPonte(url)).then(async r=>({code:r.status, body:await r.text()})).catch(e=>({code:-1, body:String(e)}));
+}
+function rawPost(url, body){
+  const data = JSON.stringify(body);
+  if(APP && window.Android.httpPost){
+    return new Promise(res=>{ const id="r"+(++reqSeq); pending[id]=res; window.Android.httpPost(id, url, data);
+      setTimeout(()=>{ if(pending[id]){ delete pending[id]; res({code:-1, body:"timeout"}); } }, 30000); });
+  }
+  return fetch(viaPonte(url),{method:"POST", headers:{"Content-Type":"application/json"}, body:data}).then(async r=>({code:r.status, body:await r.text()})).catch(e=>({code:-1, body:String(e)}));
+}
+async function postJSON(url, body){
+  const r = await rawPost(url, body);
+  if(r.code!==200) { if(r.code===-1) offline=true; throw new Error("HTTP "+r.code); }
+  offline=false;
+  return JSON.parse(r.body);
+}
+// Desiste de esperar depois de ms milissegundos (devolve o valor reserva)
+function withTimeout(p, ms, fallback){ return Promise.race([p, sleep(ms).then(()=>fallback)]); }
+async function getJSON(url){
+  const r = await rawGet(url);
+  if(r.code!==200) { if(r.code===-1) offline=true; throw new Error("HTTP "+r.code); }
+  offline=false;
+  return JSON.parse(r.body);
+}
+// CheapShark pede calma: no máximo ~1 consulta por segundo, em fila
+let csChain = Promise.resolve(), csLast = 0;
+function cs(path){
+  const p = csChain.then(async ()=>{
+    const wait = Math.max(0, csLast + 1100 - Date.now());
+    if(wait) await sleep(wait);
+    csLast = Date.now();
+    return getJSON("https://www.cheapshark.com/api/1.0/"+path);
+  });
+  csChain = p.catch(()=>{});
+  return p;
+}
+
+// ------------------------------------------------------------ armazenamento
+function loadAll(){
+  try{
+    const raw = APP ? window.Android.load() : localStorage.getItem(LS_STATE);
+    if(raw){ const p=JSON.parse(raw); if(p && Array.isArray(p.games)) state={games:p.games, settings:Object.assign({cc:"br",gamepass:false}, p.settings||{}), fx:p.fx||null}; }
+  }catch(e){}
+  try{ const c=JSON.parse(localStorage.getItem(LS_CACHE)||"null"); if(c) cache=Object.assign(cache,c); }catch(e){}
+}
+function saveState(){
+  const j = JSON.stringify(state);
+  try{ if(APP) window.Android.save(j); else localStorage.setItem(LS_STATE, j); }catch(e){}
+}
+let cacheTimer=null;
+function saveCache(){ clearTimeout(cacheTimer); cacheTimer=setTimeout(()=>{ try{ localStorage.setItem(LS_CACHE, JSON.stringify(cache)); }catch(e){} }, 400); }
+
+// ------------------------------------------------------------ dados
+async function loadFx(force){
+  if(!force && cache.fx && Date.now()-cache.fx.t < 12*H) return;
+  try{
+    const j = await getJSON("https://open.er-api.com/v6/latest/USD");
+    if(j && j.result==="success" && j.rates){ cache.fx = {t:Date.now(), rates:j.rates}; saveCache(); saveFxForNotifications(); render(); }
+  }catch(e){}
+}
+// A conferência diária (Java) usa isso para mostrar o valor convertido na notificação
+function saveFxForNotifications(){
+  const [code, loc] = localCur(), r = fxRate();
+  const fx = (code!=="USD" && r) ? {code, locale:loc, rate:r} : null;
+  if(JSON.stringify(state.fx||null) !== JSON.stringify(fx)){ state.fx = fx; saveState(); }
+}
+function storeName(id){ return (cache.stores && cache.stores.map && cache.stores.map[id]) || STORE_FALLBACK[id] || ("Loja #"+id); }
+
+async function loadStores(){
+  if(cache.stores && Date.now()-cache.stores.t < 7*DAY) return;
+  try{
+    const arr = await cs("stores");
+    const map = {}; arr.forEach(s=>{ map[s.storeID]=s.storeName; });
+    cache.stores = {t:Date.now(), map}; saveCache();
+  }catch(e){}
+}
+
+// ------------------------------------------------------------ IsThereAnyDeal (preço na moeda da região, lojas e plataforma)
+function drmName(n){
+  const t = String(n||"").toLowerCase();
+  if(t.includes("steam")) return "Steam";
+  if(t.includes("epic")) return "Epic";
+  if(t.includes("ubisoft")||t.includes("uplay")) return "Ubisoft Connect";
+  if(t.includes("origin")||/^ea\b|\bea app\b|electronic arts/.test(t)) return "EA app";
+  if(t.includes("drm free")||t.includes("drm-free")) return "sem DRM";
+  if(t.includes("gog")) return "GOG Galaxy";
+  if(t.includes("microsoft")||t.includes("xbox")) return "Xbox app";
+  if(t.includes("battle")||t.includes("blizzard")) return "Battle.net";
+  if(t.includes("rockstar")) return "Rockstar Launcher";
+  return n;
+}
+// "Steam", "Steam + Ubisoft Connect"… ou "" se ninguém informou
+function platformOf(shopId, drm){
+  const names = [...new Set((drm||[]).map(d=>drmName(d && d.name)).filter(Boolean))];
+  if(!names.length && SHOP_DRM[shopId]) names.push(SHOP_DRM[shopId]);
+  return names.join(" + ");
+}
+function platformTxt(d){
+  if(!d.plat) return "plataforma não informada";
+  if(SHOP_DRM[d.shop] && SHOP_DRM[d.shop]===d.plat) return "roda na "+d.plat;
+  return "ativa na "+d.plat;
+}
+function fmtMoney(v, cur){
+  const loc = localCur()[1];
+  try{ return Number(v).toLocaleString(loc,{style:"currency",currency:cur||localCur()[0]}); }catch(e){ return Number(v).toFixed(2)+" "+(cur||""); }
+}
+function normDeal(d){
+  const id = d.shop && d.shop.id;
+  return {shop:id, name:SHOPS[id] || (d.shop && d.shop.name) || "Loja", price:+(d.price&&d.price.amount), regular:+(d.regular&&d.regular.amount)||0,
+          cut:d.cut||0, cur:(d.price&&d.price.currency)||"", plat:platformOf(id, d.drm), url:d.url||null, voucher:d.voucher||null};
+}
+// Converte a resposta de games/prices em {deals (mais barata primeiro), low}
+function parsePrices(arr){
+  const out = {};
+  (arr||[]).forEach(g=>{
+    if(!g || !g.id) return;
+    const pref = d => d.shop===61 ? 0 : (d.plat && d.plat.split(" + ").includes("Steam") ? 1 : 2);
+    const deals = (g.deals||[]).filter(d=>d.shop && SHOPS[d.shop.id] && d.price).map(normDeal)
+      .sort((a,b)=> (Math.abs(a.price-b.price)<0.005 ? pref(a)-pref(b) : a.price-b.price)) // mesmo preço: fica a Steam
+      .filter((d,i,arr)=> arr.findIndex(x=>x.shop===d.shop)===i); // a mesma loja às vezes vem duas vezes (edições): fica a mais barata
+    const hl = g.historyLow && g.historyLow.all;
+    out[g.id] = {t:Date.now(), deals, low: hl ? {price:+hl.amount, cur:hl.currency} : null};
+  });
+  return out;
+}
+async function itadPrices(ids, cc){
+  const res = {};
+  for(let i=0;i<ids.length;i+=50){
+    const chunk = ids.slice(i,i+50);
+    const arr = await postJSON(ITAD+"games/prices/v3?country="+(ISO[cc]||"BR")+"&shops="+SHOP_IDS, chunk);
+    Object.assign(res, parsePrices(arr));
+  }
+  return res;
+}
+// Número da Steam -> número do jogo no IsThereAnyDeal (em lote)
+async function itadIdsBySteam(appids){
+  const map = {};
+  for(let i=0;i<appids.length;i+=200){
+    const chunk = appids.slice(i,i+200);
+    const r = await postJSON(ITAD+"lookup/id/shop/61/v1", chunk.map(a=>"app/"+a));
+    chunk.forEach(a=>{ map[a] = r["app/"+a] || null; });
+  }
+  return map;
+}
+async function resolveItad(){
+  const now = Date.now();
+  const steamTodo = state.games.filter(g=>!g.itadID && g.steamAppID && !(g.itadMiss && now-g.itadMiss < 3*DAY));
+  const titleTodo = state.games.filter(g=>!g.itadID && !g.steamAppID && !(g.itadMiss && now-g.itadMiss < 3*DAY));
+  let changed = false;
+  if(steamTodo.length){
+    try{
+      const map = await itadIdsBySteam([...new Set(steamTodo.map(g=>String(g.steamAppID)))]);
+      steamTodo.forEach(g=>{ const id=map[String(g.steamAppID)]; if(id){ g.itadID=id; delete g.itadMiss; } else g.itadMiss=now; changed=true; });
+    }catch(e){}
+  }
+  for(const g of titleTodo){
+    try{
+      const r = await getJSON(ITAD+"games/lookup/v1?title="+encodeURIComponent(g.title));
+      if(r && r.found && r.game) { g.itadID = r.game.id; delete g.itadMiss; } else g.itadMiss = now;
+      changed = true;
+    }catch(e){}
+  }
+  if(changed) saveState();
+}
+async function refreshItad(force){
+  if(busy.itad) return; busy.itad=true; render();
+  const cc = state.settings.cc;
+  cache.itad[cc] = cache.itad[cc] || {};
+  const ic = cache.itad[cc];
+  try{
+    await resolveItad();
+    const ids = [...new Set(state.games.map(g=>g.itadID).filter(Boolean))].filter(id => force || !ic[id] || Date.now()-ic[id].t > 6*H);
+    if(ids.length){
+      try{ Object.assign(ic, await itadPrices(ids, cc)); saveCache(); }catch(e){}
+    }
+  } finally { busy.itad=false; render(); }
+}
+function itadData(g){
+  const ic = cache.itad && cache.itad[state.settings.cc];
+  const d = g.itadID && ic && ic[g.itadID];
+  if(!(d && d.deals && d.deals.length)) return null;
+  // preços guardados antes da correção podiam ter a mesma loja duas vezes
+  return Object.assign({}, d, {deals: d.deals.filter((x,i,arr)=> arr.findIndex(y=>y.shop===x.shop)===i)});
+}
+
+async function refreshDetails(force){
+  if(busy.details) return; busy.details=true;
+  try{
+    const ids = state.games.map(g=>g.gameID).filter(id => /^\d+$/.test(String(id))).filter(id => force || !cache.details[id] || Date.now()-cache.details[id].t > 6*H);
+    for(let i=0;i<ids.length;i+=25){
+      const chunk = ids.slice(i,i+25);
+      try{
+        const res = await cs("games?ids="+chunk.join(","));
+        chunk.forEach(id=>{ if(res[id]) cache.details[id] = {t:Date.now(), data:res[id]}; });
+        saveCache(); render();
+      }catch(e){}
+    }
+  } finally { busy.details=false; render(); }
+}
+
+async function refreshSteam(force){
+  if(busy.steam) return; busy.steam=true;
+  const cc = state.settings.cc;
+  cache.steam[cc] = cache.steam[cc] || {};
+  const sc = cache.steam[cc];
+  try{
+    const apps = [...new Set(state.games.map(g=>g.steamAppID).filter(Boolean))].filter(a => force || !sc[a] || Date.now()-sc[a].t > 6*H);
+    for(let i=0;i<apps.length;i+=40){
+      const chunk = apps.slice(i,i+40);
+      try{
+        const res = await getJSON("https://store.steampowered.com/api/appdetails?filters=price_overview&cc="+cc+"&appids="+chunk.join(","));
+        chunk.forEach(a=>{
+          const r = res[a];
+          if(!r) return;
+          const po = r.success && r.data && !Array.isArray(r.data) ? (r.data.price_overview || null) : null;
+          sc[a] = {t:Date.now(), ok:!!r.success, po, free: !!(r.success && Array.isArray(r.data))};
+        });
+        saveCache(); render();
+      }catch(e){}
+      await sleep(600);
+    }
+  } finally { busy.steam=false; render(); }
+}
+
+async function refreshGamePass(force){
+  if(busy.gp) return;
+  if(!force && cache.gp && Date.now()-cache.gp.t < 3*DAY) return;
+  busy.gp=true; render();
+  try{
+    const sigl = await getJSON("https://catalog.gamepass.com/sigls/v2?id=fdd9e2a7-0fee-49f6-ad69-4354098401ff&language=en-us&market=US");
+    const ids = sigl.filter(x=>x && x.id).map(x=>x.id);
+    const titles = [];
+    for(let i=0;i<ids.length;i+=20){
+      try{
+        const r = await getJSON("https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds="+ids.slice(i,i+20).join(",")+"&market=US&languages=en-us");
+        (r.Products||[]).forEach(p=>{ const t=p.LocalizedProperties && p.LocalizedProperties[0] && p.LocalizedProperties[0].ProductTitle; if(t) titles.push(t); });
+      }catch(e){}
+    }
+    if(titles.length) { cache.gp = {t:Date.now(), titles:titles.map(norm)}; saveCache(); }
+  }catch(e){}
+  finally{ busy.gp=false; render(); }
+}
+
+function inGamePass(title){
+  if(!cache.gp || !cache.gp.titles) return false;
+  const n = norm(title); if(!n) return false;
+  if(!inGamePass.set || inGamePass.src!==cache.gp.t){ inGamePass.set=new Set(cache.gp.titles); inGamePass.src=cache.gp.t; }
+  return inGamePass.set.has(n);
+}
+
+async function refreshAll(force){
+  render();
+  loadStores();
+  loadFx(force);
+  await Promise.all([refreshItad(force), refreshDetails(force), refreshSteam(force), refreshFree(force)]);
+  refreshGamePass(false);
+  refreshReqs(force);
+}
+
+// ------------------------------------------------------------ promoções
+function saleInfo(){
+  const t = todayStr();
+  const current = SALES.find(s => s.start<=t && t<=s.end) || null;
+  const next = SALES.find(s => s.start>t) || null;
+  return {current, next, days: next ? daysUntil(next.start) : null};
+}
+
+// ------------------------------------------------------------ veredito
+// Tipo de compra em cada loja: entra direto na Steam, código para a Steam, outra plataforma…
+function buyType(d){
+  const parts = d.plat ? d.plat.split(" + ") : [];
+  const steam = parts.includes("Steam"), others = parts.filter(x=>x!=="Steam");
+  if(steam && others.length) return {k:"extra", extra:others[0]};
+  if(steam) return {k: d.shop===61 ? "direct" : "key"};
+  const p = others[0] || "";
+  if(p==="Xbox app") return {k:"xbox"};
+  if(p==="EA app") return {k:"ea"};
+  if(p==="Epic") return {k:"epic"};
+  if(p==="Ubisoft Connect") return {k:"ubi"};
+  if(p==="GOG Galaxy"||p==="sem DRM") return {k:"gog"};
+  if(p==="Battle.net") return {k:"bnet"};
+  if(p) return {k:"other", extra:p};
+  return {k:"unknown"};
+}
+const EXTRA_ACC = {"Ubisoft Connect":"Ubisoft", "EA app":"EA", "Rockstar Launcher":"Rockstar", "Battle.net":"Battle.net", "Epic":"Epic Games", "Xbox app":"Microsoft"};
+function buyLabel(t){
+  switch(t.k){
+    case "direct": return {ic:"check", c:"c-ok",  txt:"Entra direto na sua Steam", short:"direto na Steam"};
+    case "key":    return {ic:"key",   c:"c-key", txt:"Você recebe um código para colocar na Steam", short:"código para a Steam"};
+    case "extra":  return {ic:"check", c:"c-ok",  txt:`Entra na sua Steam (também pede uma conta ${EXTRA_ACC[t.extra]||t.extra})`, short:"Steam + conta "+(EXTRA_ACC[t.extra]||t.extra)};
+    case "xbox":   return {ic:"pad", c:"c-plat", txt:"Entra no seu app Xbox (conta Microsoft)", short:"app Xbox"};
+    case "ea":     return {ic:"pad", c:"c-plat", txt:"Entra no seu EA app (conta EA)", short:"EA app"};
+    case "epic":   return {ic:"pad", c:"c-plat", txt:"Entra na sua Epic Games", short:"Epic Games"};
+    case "ubi":    return {ic:"pad", c:"c-plat", txt:"Entra no seu Ubisoft Connect (conta Ubisoft)", short:"Ubisoft Connect"};
+    case "gog":    return {ic:"pad", c:"c-plat", txt:"Entra no seu GOG (sem trava)", short:"GOG"};
+    case "bnet":   return {ic:"pad", c:"c-plat", txt:"Entra no seu Battle.net (conta Blizzard)", short:"Battle.net"};
+    case "other":  return {ic:"pad", c:"c-plat", txt:`Entra no ${t.extra}`, short:t.extra};
+    default:       return {ic:"help", c:"c-warn", txt:"A loja não informou onde o jogo ativa", short:"confira na loja onde ativa"};
+  }
+}
+// Textos do "Mais detalhes" (HTML simples, sem dados de fora)
+function buyHelp(t, shopName){
+  const conta = n => `<p><b>Precisa:</b> uma conta ${n} (é grátis) e o app instalado no PC.</p>`;
+  switch(t.k){
+    case "direct": return `<p>Você compra na própria Steam, com a sua conta. O jogo aparece na sua biblioteca na hora.</p><p>Não precisa de código nem de conta extra.</p>`;
+    case "key": return `<p>A ${esc(shopName)} não entrega o jogo direto: ela te manda um <b>código</b> (também chamado de <b>chave</b>), parecido com <code>ABCD1-EFGH2-IJKL3</code>. Ele chega por e-mail ou fica na sua conta da loja.</p>
+      <p><b>Como usar:</b> abra a Steam no PC → menu <b>Jogos</b> → <b>Ativar um produto no Steam</b> → cole o código.</p>
+      <p>O jogo fica <b>igual</b> a um comprado na Steam: mesmas atualizações, conquistas e jogo online.</p>
+      <p><b>Precisa:</b> criar uma conta grátis na ${esc(shopName)} para comprar.</p>
+      <p><b>É seguro?</b> Sim. O app só mostra lojas autorizadas pelas empresas dos jogos. Sites de revenda que não são oficiais ficam de fora.</p>`;
+    case "extra": { const n = EXTRA_ACC[t.extra]||t.extra; return `<p>O jogo entra na sua Steam, mas na primeira vez que você abrir ele pede uma <b>conta ${esc(n)}</b>. A Steam abre o ${esc(t.extra)} junto e você faz login nele.</p>
+      <p><b>Precisa:</b> conta ${esc(n)} (é grátis).</p><p>Isso acontece em qualquer loja, até comprando na própria Steam: é exigência da empresa do jogo.</p>`; }
+    case "xbox": return `<p>O jogo entra na sua biblioteca da <b>Microsoft</b> e você joga pelo <b>app Xbox</b> no Windows.</p>
+      <p><b>Precisa:</b> uma conta Microsoft (a do Hotmail/Outlook serve) e o app Xbox instalado no PC.</p>
+      <p>Seus amigos e conquistas ficam na sua conta Xbox.</p>`;
+    case "ea": return `<p>O jogo entra na sua biblioteca da <b>EA</b> e você joga pelo <b>EA app</b>.</p>${conta("EA")}`;
+    case "epic": return `<p>O jogo entra na sua biblioteca da <b>Epic Games</b> e você joga pelo <b>Epic Games Launcher</b>.</p>${conta("Epic Games")}`;
+    case "ubi": return `<p>O jogo entra na sua conta <b>Ubisoft</b> e você joga pelo <b>Ubisoft Connect</b>.</p>${conta("Ubisoft")}`;
+    case "gog": return `<p>O jogo entra na sua biblioteca do <b>GOG</b>. Você pode jogar pelo <b>GOG Galaxy</b> ou baixar o instalador direto, sem precisar de nenhum app.</p>
+      <p><b>Precisa:</b> uma conta GOG (é grátis).</p><p>Vantagem: o jogo é seu “sem trava” (sem DRM) e funciona até sem internet.</p>`;
+    case "bnet": return `<p>O jogo entra na sua conta <b>Blizzard</b> e você joga pelo app <b>Battle.net</b>.</p>${conta("Battle.net")}`;
+    case "other": return `<p>O jogo entra no <b>${esc(t.extra)}</b>. Você precisa de uma conta e do app dessa plataforma.</p>`;
+    default: return `<p>A ${esc(shopName)} não informou em qual plataforma o jogo ativa. Antes de comprar, confira na página da loja se é para a Steam ou outra plataforma.</p>`;
+  }
+}
+
+// Veredito com os preços do IsThereAnyDeal: tudo já vem na moeda da região, sem conversão
+function analyzeItad(g, it, gp, sale){
+  const deals = it.deals, bd = deals[0];
+  const steam = deals.find(d=>d.shop===61);
+  const sc = (cache.steam[state.settings.cc]||{})[g.steamAppID], po = sc && sc.po;
+  // Preço normal de referência: o da Steam (é o oficial). Sem ele, o preço normal mais comum entre as lojas
+  let ref = (steam && steam.regular) || (po && po.initial ? po.initial/100 : 0);
+  if(!ref){ const regs = deals.map(d=>d.regular).filter(x=>x>0).sort((a,b)=>a-b); ref = regs.length ? regs[Math.floor(regs.length/2)] : 0; }
+  const refFromSteam = !!((steam && steam.regular) || (po && po.initial));
+  const best = bd.price;
+  const low = it.low && isFinite(it.low.price) ? Math.min(it.low.price, best) : best;
+  const maxDisc = ref>0 ? Math.max(0, Math.round((1-low/ref)*100)) : 0;
+  const eff = ref>0 ? Math.max(0, Math.round((1-best/ref)*100)) : 0;
+  const cur = bd.cur;
+  const M = v => fmtMoney(v, cur);
+  const save = Math.max(0, ref - best);
+  const steamNow = steam ? steam.price : (po ? po.final/100 : 0);
+  const saveVsSteam = steamNow>0 ? Math.max(0, steamNow - best) : 0;
+  const waitSave = Math.max(0, best - low);
+  const nextTxt = sale.next ? `A ${sale.next.name} começa em ${sale.days} dia${sale.days===1?"":"s"} (${fmtD(sale.next.start)}).` : "";
+  const refTxt = refFromSteam ? "na Steam" : "nas lojas";
+  let kind, v, head, hic, why = [];
+  if(gp && state.settings.gamepass){
+    kind="gp"; v="Não compra"; head="NÃO PRECISA COMPRAR"; hic="pad";
+    why.push("Esse jogo está no PC Game Pass, que você assina. Jogue por lá sem pagar nada a mais.");
+  } else if(best===0){
+    kind="buy"; v="Pega agora!"; head="ESTÁ DE GRAÇA"; hic="gift";
+    why.push(`Pegue de graça na ${bd.name}. Depois que você resgata, ele é seu para sempre.`);
+  } else if(maxDisc < 10){
+    kind="buy2"; v="Pode comprar"; head="PODE COMPRAR"; hic="check";
+    why.push(`Esse jogo quase nunca entra em promoção: o maior desconto que ele já teve foi de ${maxDisc}%. Esperar não deve compensar.`);
+  } else if(eff >= maxDisc-5){
+    kind="buy"; v="Compra agora"; head="VALE A PENA COMPRAR AGORA"; hic="check";
+    why.push(`O preço normal desse jogo é ${M(ref)}. O mais barato que ele já custou foi ${M(low)}.`);
+    why.push(`Hoje está ${M(best)}` + (best-low>0.009 ? `: só ${M(best-low)} acima do menor preço da história.` : ": é o menor preço da história.") + " Dificilmente vai ficar mais barato tão cedo.");
+  } else if(eff > 0 && eff >= maxDisc-15){
+    kind="buy2"; v="Preço bom"; head="PREÇO BOM"; hic="thumb";
+    why.push(`Hoje está ${eff}% mais barato que o normal (${M(ref)}). Já chegou a ${M(low)} (${maxDisc}% mais barato) em outras promoções.`);
+    if(sale.next && sale.days<=30) why.push(`Se puder esperar: ${nextTxt} Pode cair até ${M(low)}.`);
+    else why.push("Se quiser jogar agora, é uma boa compra.");
+  } else {
+    kind="wait"; v="Espera"; head="ESPERE"; hic="hour";
+    why.push(`Hoje o mais barato é ${M(best)}` + (eff>0 ? ` (${eff}% de desconto)` : " (sem desconto)") + `, mas esse jogo já custou ${M(low)}.`);
+    if(waitSave>0.009) why.push(`Esperando uma promoção você pode economizar até ${M(waitSave)}.`);
+    if(sale.current) why.push(`A ${sale.current.name} está rolando, mas esse jogo ainda não chegou no melhor preço.`);
+    else if(nextTxt) why.push(nextTxt);
+  }
+  return {src:"itad", kind, v, head, hic, why, gp, deals, best, bd, low, ref, refTxt, save, saveVsSteam, cur, maxDisc, curDisc:eff};
+}
+
+function analyze(g){
+  const d = cache.details[g.gameID] && cache.details[g.gameID].data;
+  const gp = inGamePass(g.title);
+  const sale = saleInfo();
+  const it = itadData(g);
+  if(it) return analyzeItad(g, it, gp, sale);
+  if(!d){
+    if(String(g.gameID).startsWith("steam-")){
+      const sc0 = (cache.steam[state.settings.cc]||{})[g.steamAppID], po0 = sc0 && sc0.po;
+      return {kind:"loading", v:"Sem histórico de preço", why:"As lojas que acompanhamos ainda não têm o histórico desse jogo. Por enquanto mostramos só o preço da Steam.",
+              gp, best:Infinity, low:NaN, maxDisc:0, curDisc:0, po:po0, sc:sc0, steamDisc: po0 ? (po0.discount_percent||0) : 0, steamWins:false};
+    }
+    if(String(g.gameID).startsWith("itad-")){
+      const ic = cache.itad && cache.itad[state.settings.cc] && cache.itad[state.settings.cc][g.itadID];
+      if(ic && !busy.itad) return {kind:"loading", v:"Sem ofertas", why:"Nenhuma das lojas conhecidas vende esse jogo agora na sua região.", gp};
+    }
+    return {kind:"loading", gp};
+  }
+
+  let best = Infinity, bestDeal = null, retail = 0;
+  (d.deals||[]).forEach(x=>{ const p=+x.price, r=+x.retailPrice; if(r>retail) retail=r; if(p<best){ best=p; bestDeal=x; } });
+  const low = d.cheapestPriceEver ? +d.cheapestPriceEver.price : best;
+  const lowDate = d.cheapestPriceEver && d.cheapestPriceEver.date ? new Date(d.cheapestPriceEver.date*1000) : null;
+  const maxDisc = retail>0 && isFinite(low) ? Math.max(0, Math.round((1-low/retail)*100)) : 0;
+  const curDisc = retail>0 && isFinite(best) ? Math.max(0, Math.round((1-best/retail)*100)) : 0;
+
+  const sc = (cache.steam[state.settings.cc]||{})[g.steamAppID];
+  const po = sc && sc.po;
+  const steamDisc = po ? (po.discount_percent||0) : 0;
+  // A Steam da região vence quando sai mais barata que a melhor oferta convertida (preço regional)
+  const rate = fxRate(), steamLocal = po ? po.final/100 : null;
+  const steamWins = !!(po && isFinite(best) && (localCur()[0]==="USD" ? steamLocal <= best : (rate && steamLocal <= best*rate + 0.01)));
+  const eff = steamWins ? steamDisc : Math.max(curDisc, steamDisc);
+
+  const nextTxt = sale.next ? `a ${sale.next.name} começa em ${sale.days} dia${sale.days===1?"":"s"} (${fmtD(sale.next.start)})` : "";
+  let kind, v, why;
+
+  if(gp && state.settings.gamepass){
+    kind="gp"; v="Não compra"; why="Está no PC Game Pass, que você assina. Jogue por lá.";
+  } else if(isFinite(best) && best===0){
+    kind="buy"; v="Pega agora!"; why=`Está de graça na ${storeName(bestDeal.storeID)}.`;
+  } else if(!isFinite(best)){
+    kind="loading"; v="Sem ofertas"; why="Nenhuma loja parceira vende esse jogo agora.";
+  } else if(maxDisc < 10){
+    kind="buy2"; v="Pode comprar"; why=`Esse jogo quase nunca entra em promoção (maior desconto já visto: −${maxDisc}%). Esperar não deve compensar.`;
+  } else if(eff >= maxDisc-5){
+    kind="buy"; v="Compra agora"; why=`Está no menor preço da história (−${eff}%).`;
+  } else if(eff > 0 && eff >= maxDisc-15){
+    kind="buy2"; v="Preço bom"; why=`−${eff}% agora; o maior desconto já visto foi −${maxDisc}%.` + (sale.next && sale.days<=30 ? ` Se puder esperar, ${nextTxt}.` : "");
+  } else {
+    kind="wait"; v="Espera";
+    const agora = eff>0 ? `agora está −${eff}%` : "agora está sem desconto";
+    if(sale.current) why=`A ${sale.current.name} está rolando, mas esse jogo já chegou a −${maxDisc}% e ${agora}.`;
+    else if(sale.next) why=`${nextTxt[0].toUpperCase()+nextTxt.slice(1)}. Esse jogo já chegou a −${maxDisc}% e ${agora}.`;
+    else why=`Já chegou a −${maxDisc}% e ${agora}.`;
+  }
+  return {kind, v, why, gp, best, bestDeal, retail, low, lowDate, maxDisc, curDisc, po, sc, steamDisc, steamWins};
+}
+const ORDER = {buy:0, buy2:1, gp:2, wait:3, loading:4};
+const openInfo = new Set(); // "Mais detalhes" abertos (sobrevive às atualizações da tela)
+
+// ------------------------------------------------------------ tela
+// =================================================================== JOGOS GRÁTIS
+// Epic: lista oficial dos grátis da semana (inclui os próximos). Outras lojas: ofertas de 100% no IsThereAnyDeal.
+const EPIC_FREE = "https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=pt-BR&country=BR&allowCountries=BR";
+function fmtDay(ts){ const d=new Date(ts); return d.getDate()+"/"+MESES[d.getMonth()]; }
+async function epicFree(){
+  const j = await getJSON(EPIC_FREE);
+  const ss = j && j.data && j.data.Catalog && j.data.Catalog.searchStore;
+  const now = Date.now(), out = [];
+  for(const e of (ss && ss.elements) || []){
+    const pr = e.promotions || {};
+    const freeOf = arr => (((arr||[])[0]||{}).promotionalOffers||[]).find(o=>o.discountSetting && o.discountSetting.discountPercentage===0);
+    const cur = freeOf(pr.promotionalOffers), up = freeOf(pr.upcomingPromotionalOffers);
+    const o = cur || up; if(!o) continue;
+    const start = Date.parse(o.startDate), end = Date.parse(o.endDate);
+    const live = !!cur && now>=start && now<end;
+    if(!live && !(up && start>now)) continue;
+    const imgs = e.keyImages || [], pick = t => (imgs.find(i=>i.type===t)||{}).url;
+    const maps = (e.catalogNs && e.catalogNs.mappings) || [];
+    const slug = (maps.find(m=>m.pageType==="productHome")||{}).pageSlug || ((e.offerMappings||[])[0]||{}).pageSlug || String(e.productSlug||"").replace(/\/home$/,"");
+    const mystery = /myster|mist[eé]ri/i.test(e.title||"");
+    const tp = e.price && e.price.totalPrice;
+    out.push({src:"epic", key:"epic:"+(e.id||e.title), title: mystery ? "Jogo surpresa" : e.title, mystery, store:"Epic Games", shop:16, plat:"Epic",
+      img: pick("OfferImageWide")||pick("DieselStoreFrontWide")||pick("Thumbnail")||pick("OfferImageTall")||"",
+      start, end, live, url: slug && !mystery ? "https://store.epicgames.com/pt-BR/p/"+slug : "https://store.epicgames.com/pt-BR/free-games",
+      worth: tp && tp.originalPrice ? tp.originalPrice/Math.pow(10, (tp.currencyInfo&&tp.currencyInfo.decimals)||2) : null, cur: tp && tp.currencyCode});
+  }
+  return out;
+}
+async function itadFree(){
+  const r = await getJSON(ITAD+"deals/v2?country="+(ISO[state.settings.cc]||"BR")+"&shops="+SHOP_IDS+"&limit=200&sort=price");
+  const out = [];
+  for(const x of (r && r.list) || []){
+    const d = x.deal || {}, id = d.shop && d.shop.id;
+    if(!d.price || d.price.amount!==0 || (d.cut||0)<100 || !SHOPS[id]) continue;
+    if((x.type && x.type!=="game") || x.mature || NOT_GAME.test(x.title||"")) continue;
+    const a = x.assets || {};
+    out.push({src:"itad", key:"itad:"+x.id+":"+id, itadID:x.id, title:x.title, store:SHOPS[id], shop:id, plat:platformOf(id, d.drm),
+      img:a.banner400||a.banner300||a.banner145||a.boxart||"", live:true, start:null, end: d.expiry ? Date.parse(d.expiry) : null,
+      url:d.url||null, worth: d.regular && d.regular.amount ? d.regular.amount : null, cur: d.regular && d.regular.currency});
+  }
+  return out;
+}
+async function refreshFree(force){
+  if(busy.free) return;
+  if(!force && cache.free && Date.now()-cache.free.t < 3*H) return;
+  busy.free = true; if(tab==="free") render();
+  const [e, i] = await Promise.all([withTimeout(epicFree().catch(()=>null), 15000, null), withTimeout(itadFree().catch(()=>null), 15000, null)]);
+  if(e || i){
+    const items = [...(e||[])], seen = new Set(items.map(x=>simpleT(x.title)));
+    (i||[]).forEach(x=>{ const k=simpleT(x.title); if(!seen.has(k)){ items.push(x); seen.add(k); } });
+    cache.free = {t:Date.now(), items}; saveCache();
+  }
+  busy.free = false; render();
+}
+function freeLists(){
+  const items = (cache.free && cache.free.items) || [], now = Date.now();
+  const live = items.filter(x=>x.live && (!x.end || x.end>now));
+  const soon = items.filter(x=>!x.live && x.start>now).sort((a,b)=>a.start-b.start);
+  return {live, soon};
+}
+function renderFree(){
+  const V = $("#freeView");
+  const {live, soon} = freeLists();
+  if(!live.length && !soon.length){
+    V.innerHTML = busy.free ? `<div class="empty"><span class="spin"></span> Procurando jogos grátis…</div>`
+      : `<div class="empty"><b>Nenhum jogo grátis agora.</b><br><br>Toda semana a Epic e outras lojas dão jogos de graça. Volte depois ou puxe a tela para baixo para conferir de novo.</div>`;
+    return;
+  }
+  const card = x => {
+    const l = buyLabel(buyType({shop:x.shop, plat:x.plat}));
+    const when = x.live ? (x.end ? `<b>Grátis até ${fmtDay(x.end)}</b>` : `<b>Grátis por tempo limitado</b>`) : `Fica grátis de ${fmtDay(x.start)} a ${fmtDay(x.end)}`;
+    const worth = x.worth ? `<div class="fv">Custa normalmente <s>${esc(fmtMoney(x.worth, x.cur))}</s></div>` : "";
+    return `<div class="free${x.live?"":" soon"}">
+      ${x.img ? `<div class="fimg" style="background-image:url('${esc(x.img)}')"></div>` : ""}
+      <div class="fbody"><div class="ft">${esc(x.title)}</div><div class="fs">${esc(x.store)} · ${when}</div>${worth}
+        <div class="blabel small" style="padding:0">${icon(l.ic, l.c)} ${esc(l.txt)}</div>
+        ${x.live ? `<button class="primary" data-free="${esc(x.key)}">${icon("gift")} Pegar grátis na ${esc(x.store)}</button>`
+                 : `<button disabled>${icon("clock")} Disponível em ${fmtDay(x.start)}</button>`}
+      </div></div>`;
+  };
+  V.innerHTML = (live.length ? `<div class="fsec">${icon("gift","c-ok")} Grátis agora <span class="small" style="font-weight:400;color:var(--muted)">· resgatou, é seu para sempre</span></div>${live.map(card).join("")}` : "")
+    + (soon.length ? `<div class="fsec">${icon("clock","c-warn")} Em breve</div>${soon.map(card).join("")}` : "")
+    + `<p class="small" style="text-align:center;margin:6px 0 18px">${busy.free?`<span class="spin"></span> atualizando…`:"Puxe a tela para baixo para atualizar."}</p>`;
+}
+$("#freeView").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-free]"); if(!b) return;
+  const x = ((cache.free && cache.free.items) || []).find(i=>i.key===b.dataset.free); if(!x) return;
+  if(x.url) return openUrl(x.url);
+  openShop({shop:x.shop, name:x.store, url:null}, {title:x.title, itadID:x.itadID}, b);
+});
+$("#tabs").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-tab]"); if(!b) return;
+  tab = b.dataset.tab; render(); window.scrollTo(0,0);
+  if(tab==="free") refreshFree(false);
+});
+
+// =================================================================== RODA NO MEU PC?
+// Pontuação aproximada de cada placa de vídeo (quanto maior, mais forte). Serve só para comparar.
+const GPUS = [
+ ["8800 GT",800],["9800 GT",900],["GT 640",900],["GTS 450",1300],["GTX 460",2200],["GTX 470",2600],["GTX 480",3000],["GTX 550 Ti",1700],["GTX 560",2600],["GTX 560 Ti",2900],
+ ["GTX 570",3300],["GTX 580",3700],["HD 4850",600],["HD 4870",700],["HD 5850",1300],["HD 5870",1500],["HD 6850",1700],["HD 6950",2300],["HD 6970",2500],
+ ["GT 710",600],["GT 730",900],["GT 1030",2700],["GTX 650",1800],["GTX 650 Ti",2600],["GTX 660",4100],["GTX 660 Ti",4600],["GTX 670",5300],["GTX 680",5600],
+ ["GTX 750",3300],["GTX 750 Ti",3900],["GTX 760",4900],["GTX 770",6000],["GTX 780",7000],["GTX 780 Ti",8300],["GTX 950",5300],["GTX 960",6000],["GTX 970",9600],
+ ["GTX 980",11100],["GTX 980 Ti",13500],["GTX Titan X",13000],["GTX 1050",4900],["GTX 1050 Ti",6300],["GTX 1060",10000],["GTX 1070",13500],["GTX 1070 Ti",14500],
+ ["GTX 1080",15400],["GTX 1080 Ti",18500],["GTX 1630",4500],["GTX 1650",7800],["GTX 1650 Super",10000],["GTX 1660",11500],["GTX 1660 Super",12700],["GTX 1660 Ti",12800],
+ ["RTX 2060",14000],["RTX 2060 Super",16300],["RTX 2070",16300],["RTX 2070 Super",18200],["RTX 2080",18700],["RTX 2080 Super",19500],["RTX 2080 Ti",21800],
+ ["RTX 3050",12800],["RTX 3060",17000],["RTX 3060 Ti",20300],["RTX 3070",22300],["RTX 3070 Ti",23500],["RTX 3080",24800],["RTX 3080 Ti",26800],["RTX 3090",26500],["RTX 3090 Ti",29000],
+ ["RTX 4060",19600],["RTX 4060 Ti",22500],["RTX 4070",26800],["RTX 4070 Super",30000],["RTX 4070 Ti",31600],["RTX 4070 Ti Super",32000],["RTX 4080",34500],["RTX 4080 Super",34800],["RTX 4090",38500],
+ ["RTX 5050",20000],["RTX 5060",23000],["RTX 5060 Ti",26000],["RTX 5070",30500],["RTX 5070 Ti",35000],["RTX 5080",37000],["RTX 5090",45000],
+ ["HD 5770",1200],["HD 6870",2000],["HD 7750",1800],["HD 7770",2300],["HD 7790",2900],["HD 7850",3800],["HD 7870",4500],["HD 7950",4900],["HD 7970",5700],
+ ["R7 250",1200],["R7 260X",2600],["R7 360",2500],["R7 370",3800],["R9 270",4000],["R9 270X",4400],["R9 280",5000],["R9 280X",5700],["R9 290",7400],["R9 290X",7900],
+ ["R9 380",5600],["R9 380X",6200],["R9 390",8500],["R9 390X",8800],["R9 Fury",9300],["R9 Fury X",9800],["RX 460",3800],["RX 470",7000],["RX 480",8000],
+ ["RX 550",2900],["RX 560",3900],["RX 570",7400],["RX 580",8700],["RX 590",9300],["RX Vega 56",12000],["RX Vega 64",13000],["Radeon VII",15200],
+ ["RX 5500 XT",9200],["RX 5600 XT",13300],["RX 5700",14700],["RX 5700 XT",16500],["RX 6400",7000],["RX 6500 XT",8800],["RX 6600",15200],["RX 6600 XT",16300],["RX 6650 XT",17000],
+ ["RX 6700",18500],["RX 6700 XT",19800],["RX 6750 XT",20500],["RX 6800",22500],["RX 6800 XT",25500],["RX 6900 XT",26900],["RX 6950 XT",27500],
+ ["RX 7600",17500],["RX 7600 XT",18000],["RX 7700 XT",23500],["RX 7800 XT",27500],["RX 7900 GRE",28000],["RX 7900 XT",30500],["RX 7900 XTX",33000],
+ ["RX 9060 XT",23000],["RX 9070",29000],["RX 9070 XT",31500],["Vega 8",2300],["Vega 11",2900],["Radeon 680M",5500],["Radeon 780M",6000],
+ ["HD Graphics 4000",500],["HD Graphics 4600",700],["HD Graphics 520",900],["HD Graphics 620",1000],["UHD Graphics 620",1100],["UHD Graphics 630",1300],["UHD Graphics 730",1500],["UHD Graphics 770",1800],
+ ["Iris Xe",2800],["Arc A380",6000],["Arc A580",11500],["Arc A750",13800],["Arc A770",14500],["Arc B570",16000],["Arc B580",17500]
+];
+function normHW(t){
+  return " " + String(t||"").toLowerCase().replace(/®|™|\(r\)|\(tm\)/g," ").replace(/\b(nvidia|geforce|amd|radeon|ati|intel|graphics|series|video|card)\b/g," ")
+    .replace(/([a-z])(\d)/g,"$1 $2").replace(/(\d)([a-z])/g,"$1 $2").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim() + " ";
+}
+const GPU_N = GPUS.map(([n,sc])=>({n, sc, k:normHW(n.replace(/^(Radeon|HD Graphics|UHD Graphics)\s/i, m=>m))})).sort((a,b)=>b.k.length-a.k.length);
+// Todas as placas citadas num texto (ex.: "GTX 1060 6GB / RX 580" -> as duas)
+function gpuMatches(t){
+  let x = normHW(t); const out = [];
+  for(const g of GPU_N){ if(x.includes(g.k)){ out.push(g); x = x.split(g.k).join(" | "); } }
+  return out;
+}
+function gpuScore(t){ const m = gpuMatches(t); if(!m.length) return null; const best = m.reduce((a,b)=>a.sc<=b.sc?a:b); return {score:best.sc, name:best.n}; }
+// Processador: estimativa pela geração e pela linha do modelo
+const INTEL = {1:[1600,2500,3000,3000],2:[2000,3900,5300,5300],3:[2300,4600,6400,6400],4:[2600,5000,7000,7000],5:[2600,5000,7000,7000],6:[3700,5500,8000,8000],
+  7:[4200,6000,8700,8700],8:[6000,9200,12000,12000],9:[6200,9600,14000,16700],10:[8700,12300,17000,23000],11:[9000,17500,21000,22000],12:[14000,19500,30000,41000],
+  13:[15000,25000,39000,48000],14:[15500,26000,53000,60000]};
+const RYZEN = {1:[6200,12300,13800,13800],2:[6800,13200,15600,15600],3:[11500,17800,22700,32000],4:[10000,16000,20000,20000],5:[15000,21500,28000,39000],
+  6:[14000,20000,24000,24000],7:[20000,27000,34500,51000],8:[20000,26000,33000,33000],9:[22000,30000,37000,54000]};
+function cpuMatches(t){
+  const s = String(t||"").toLowerCase().replace(/®|™|\(r\)|\(tm\)/g," "), out = [];
+  const tierI = {"3":0,"5":1,"7":2,"9":3};
+  for(const m of s.matchAll(/\bi([3579])\s*[-\s]?\s*(\d{3,5})([a-z]{0,2})\b/g)){
+    const n = m[2], suf = m[3]||""; let gen;
+    if(n.length===3) gen = 1; else if(n.length===4) gen = +n[0]; else gen = +n.slice(0,2);
+    const row = INTEL[gen]; if(!row) continue;
+    let sc = row[tierI[m[1]]];
+    if(/^k/.test(suf)) sc *= 1.08; else if(suf==="t") sc *= .85; else if(/^u|^y/.test(suf) || (/^g\d?/.test(suf) && n.length===4 && gen===1)) sc *= .6; else if(/^h/.test(suf)) sc *= .9;
+    out.push({score:Math.round(sc), name:"Core i"+m[1]+"-"+n+suf.toUpperCase()});
+  }
+  for(const m of s.matchAll(/\bultra\s*([579])\s*(\d{3})([a-z]{0,2})\b/g)){
+    const desk = {5:43000,7:58000,9:67000}, mob = {5:18000,7:24000,9:27000};
+    out.push({score:(m[2][0]==="1"?mob:desk)[m[1]], name:"Core Ultra "+m[1]+" "+m[2]+(m[3]||"").toUpperCase()});
+  }
+  for(const m of s.matchAll(/\b(?:ryzen\s*|r)([3579])\s*(?:pro\s*)?(\d{4})\s*([a-z0-9]{0,3})\b/g)){
+    const n = m[2], suf = (m[3]||"").toLowerCase(), row = RYZEN[+n[0]]; if(!row) continue;
+    let sc = row[tierI[m[1]]];
+    if(suf.startsWith("u")) sc *= .65; else if(/^h/.test(suf)) sc *= .9; else if(suf==="g"||suf==="ge") sc *= .9; else if(suf.startsWith("x")) sc *= 1.04;
+    if(m[1]==="9" && /50$/.test(n)) sc *= 1.18;
+    out.push({score:Math.round(sc), name:"Ryzen "+m[1]+" "+n+(m[3]||"").toUpperCase()});
+  }
+  for(const m of s.matchAll(/\bfx\s*[-\s]?\s*(\d)(\d{3})\b/g)) out.push({score:({4:3000,6:4300,8:6000,9:7000})[m[1]]||4000, name:"FX-"+m[1]+m[2]});
+  for(const m of s.matchAll(/\b(?:core\s*2\s*)?(?:duo|quad)?\s*\b([eq])(\d{4})\b/g)) out.push({score:m[1]==="q"?2400:1300, name:"Core 2 "+m[1].toUpperCase()+m[2]});
+  if(/pentium/.test(s)) out.push({score:3400, name:"Pentium"});
+  if(/celeron/.test(s)) out.push({score:2000, name:"Celeron"});
+  if(/athlon/.test(s)) out.push({score:3500, name:"Athlon"});
+  if(/phenom/.test(s)) out.push({score:3000, name:"Phenom"});
+  return out;
+}
+function cpuScore(t){ const m = cpuMatches(t); if(!m.length) return null; return m.reduce((a,b)=>a.score<=b.score?a:b); }
+function ramOf(t){ const m = String(t||"").match(/(\d+(?:[.,]\d+)?)\s*(gb|mb)/i); if(!m) return null; const v = +m[1].replace(",","."); return /mb/i.test(m[2]) ? v/1024 : v; }
+// Lê os requisitos que a Steam publica ("Processor:", "Memory:", "Graphics:")
+function parseReq(html){
+  if(!html || typeof html!=="string") return null;
+  const t = html.replace(/<br\s*\/?>/gi,"\n").replace(/<\/(li|p|ul)>/gi,"\n").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/[ \t]+/g," ");
+  const line = lab => { const m = t.match(new RegExp("(?:^|\\n)\\s*(?:"+lab+")\\s*:\\s*([^\\n]+)","i")); return m ? m[1].trim() : ""; };
+  const cpuT = line("Processor|CPU"), gpuT = line("Graphics|Video Card|Video|GPU"), memT = line("Memory|RAM");
+  const r = {cpuT, gpuT, memT, ram: ramOf(memT), cpu: cpuScore(cpuT), gpu: gpuScore(gpuT)};
+  return (r.cpuT||r.gpuT||r.memT) ? r : null;
+}
+const reqBusy = new Set();
+async function loadReq(appid){
+  cache.req = cache.req || {};
+  const c = cache.req[appid]; if(c && Date.now()-c.t < 14*DAY) return c;
+  if(reqBusy.has(appid)) return null; reqBusy.add(appid);
+  try{
+    const r = await withTimeout(getJSON("https://store.steampowered.com/api/appdetails?l=english&filters=basic&appids="+appid).catch(()=>null), 12000, null);
+    if(!r){ const v = {t:Date.now(), fail:true}; cache.req[appid] = v; return v; }
+    const d = r[appid] && r[appid].success && r[appid].data, pr = d && d.pc_requirements;
+    const v = {t:Date.now(), min: pr ? parseReq(pr.minimum) : null, rec: pr ? parseReq(pr.recommended) : null};
+    cache.req[appid] = v; saveCache(); return v;
+  }catch(e){ return null; } finally { reqBusy.delete(appid); }
+}
+let reqRunning = false;
+async function refreshReqs(force){
+  if(reqRunning || !state.settings.pc) return; reqRunning = true;
+  try{
+    for(const g of state.games){
+      if(!g.steamAppID) continue;
+      const c = cache.req && cache.req[g.steamAppID];
+      if(c && !c.fail && Date.now()-c.t < 14*DAY) continue;
+      if(c && c.fail && !force && Date.now()-c.t < 10*60e3) continue; // falhou há pouco: espera 10 min (puxar a tela força)
+      await loadReq(g.steamAppID); if(tab==="list") render(); await sleep(350);
+    }
+  } finally { reqRunning = false; }
+}
+const PART = {gpu:"placa de vídeo", cpu:"processador", ram:"memória RAM"};
+function partsTxt(a){ const n = a.map(x=>PART[x]); return n.length<=1 ? (n[0]||"") : n.slice(0,-1).join(", ")+" e "+n[n.length-1]; }
+function myPC(){ const pc = state.settings.pc; if(!pc) return null; return {gpu:gpuScore(pc.gpu), cpu:cpuScore(pc.cpu), ram:+pc.ram||null}; }
+function canRun(g){
+  const me = myPC(); if(!me) return {k:"nopc"};
+  if(!g.steamAppID) return {k:"unknown", why:"Só dá para conferir jogos que estão à venda na Steam."};
+  const r = cache.req && cache.req[g.steamAppID];
+  if(!r){ if(!reqRunning) setTimeout(refreshReqs, 0); return {k:"loading"}; } // garante que alguém está conferindo
+  if(r.fail) return {k:"unknown", why:"A Steam não respondeu agora. Puxe a tela para baixo para tentar de novo."};
+  if(!r.min && !r.rec) return {k:"unknown", why:"A Steam não informou o que esse jogo precisa.", r, me};
+  const cmp = q => { if(!q) return null; const o = {known:0, fail:[]};
+    if(q.gpu && me.gpu){ o.known++; if(me.gpu.score < q.gpu.score*0.92) o.fail.push("gpu"); }
+    if(q.cpu && me.cpu){ o.known++; if(me.cpu.score < q.cpu.score*0.85) o.fail.push("cpu"); }
+    if(q.ram && me.ram){ o.known++; if(me.ram + 0.01 < q.ram) o.fail.push("ram"); }
+    return o; };
+  const mn = cmp(r.min), rc = cmp(r.rec);
+  if(!((mn&&mn.known)||(rc&&rc.known))) return {k:"unknown", why:"Não reconhecemos as peças que esse jogo pede.", r, me};
+  if(rc && rc.known && !rc.fail.length) return {k:"good", r, me};
+  if(mn && mn.known && !mn.fail.length && !(rc && rc.known)) return {k:"good", onlyMin:true, r, me}; // a Steam só informou o mínimo
+  if(mn && mn.known && !mn.fail.length) return {k:"min", below: rc ? rc.fail : [], r, me};
+  return {k:"low", fail: (mn && mn.known ? mn : rc).fail, r, me};
+}
+function runLineHtml(g){
+  const c = canRun(g), key = g.gameID+":run", open = openInfo.has(key);
+  const more = c.k==="nopc" || c.k==="loading" ? "" : `<button class="more" data-act="info" data-key="${esc(key)}">${open?icon("up")+" Menos detalhes":icon("down")+" Mais detalhes"}</button>`;
+  let ic, txt, sub = "";
+  switch(c.k){
+    case "nopc": return `<div class="runline nopc"><div class="rhead">${icon("pad")}<div><div class="rk">RODA NO SEU PC?</div><div class="rt">Descubra agora</div></div></div>
+      <div class="rsub">Cadastre as peças do seu PC uma vez só, e o app confere todos os jogos da sua lista.</div>
+      <button class="primary cta" data-act="pc">${icon("pad")} Cadastrar meu PC</button></div>`;
+    case "loading": return `<div class="runline loading"><div class="rhead"><span class="spin"></span><div><div class="rk">RODA NO SEU PC?</div><div class="rt">Conferindo…</div></div></div></div>`;
+    case "good": ic="check"; txt = c.onlyMin ? "Roda" : "Roda bem";
+      sub = c.onlyMin ? "Seu PC atende o que esse jogo pede. A Steam só informou o requisito mínimo." : "Seu PC atende o recomendado: dá para jogar com boa qualidade."; break;
+    case "min": ic="thumb"; txt = "Roda no mínimo";
+      sub = "Vai rodar, mas provavelmente com gráficos mais baixos." + (c.below.length ? ` Abaixo do recomendado: ${partsTxt(c.below)}.` : ""); break;
+    case "low": ic="x"; txt = "Pode não rodar";
+      sub = "Seu PC fica abaixo do mínimo que o jogo pede. " + (c.fail.length===1 ? "Falta: " : "Faltam: ") + partsTxt(c.fail) + "."; break;
+    default: ic="help"; txt = "Não deu para conferir"; sub = c.why || "";
+  }
+  let det = "";
+  if(open){
+    const pc = state.settings.pc, r = c.r || {}, me = c.me || {};
+    const cell = (q, part, txtKey) => { if(!q) return "<td>—</td>";
+      // Nome curto das peças em português ("GTX 1060 ou RX 580"); se não reconhecer, o texto da Steam com "ou"
+      const names = part==="gpu" ? gpuMatches(q.gpuT).map(x=>x.n) : part==="cpu" ? cpuMatches(q.cpuT).map(x=>x.name) : [];
+      const val = part==="ram" ? (q.ram ? (Math.round(q.ram*10)/10)+" GB" : "—")
+        : (names.length ? [...new Set(names)].join(" ou ") : (q[txtKey] ? String(q[txtKey]).replace(/\s+or\s+|\s*\/\s*/gi," ou ") : "—"));
+      const req = part==="ram" ? q.ram : (q[part] && q[part].score);
+      const mine = part==="ram" ? me.ram : (me[part] && me[part].score);
+      const cls = req && mine ? (mine >= req*(part==="gpu"?.92:part==="cpu"?.85:1) - .01 ? "ok" : "no") : "";
+      return `<td class="${cls}">${esc(String(val).slice(0,70))}</td>`; };
+    const row = (lab, part, txtKey, mineTxt) => `<tr><td><b>${lab}</b></td><td>${esc(mineTxt||"—")}</td>${cell(r.min,part,txtKey)}${cell(r.rec,part,txtKey)}</tr>`;
+    det = `<div class="help" style="margin:8px 0 0;width:100%">${c.why?`<p>${esc(c.why)}</p>`:""}
+      <table class="reqt"><tr><th></th><th>Seu PC</th><th>Mínimo</th><th>Recomendado</th></tr>
+      ${row("Placa de vídeo","gpu","gpuT", me.gpu ? me.gpu.name : pc.gpu)}${row("Processador","cpu","cpuT", me.cpu ? me.cpu.name : pc.cpu)}${row("Memória","ram","memT", pc.ram ? pc.ram+" GB" : "")}</table>
+      <p class="small" style="margin-top:8px">Comparação aproximada, feita com o que a Steam informa. Verde: seu PC atende. Vermelho: fica abaixo. <button class="more" data-act="pc" style="margin:0">Editar meu PC</button></p></div>`;
+  }
+  // Como melhorar: só quando falta alguma peça
+  const upKey = g.gameID+":up", upOpen = openInfo.has(upKey);
+  const canUp = (c.k==="low" && c.fail.length) || (c.k==="min" && c.below.length);
+  const up = canUp ? `<button class="upbtn${upOpen?" on":""}" data-act="info" data-key="${esc(upKey)}">${icon("wrench")} ${upOpen?"Fechar sugestões":"Como melhorar meu PC para esse jogo"}</button>${upOpen ? upgradeHtml(c, g) : ""}` : "";
+  return `<div class="runline ${c.k}"><div class="rhead">${icon(ic)}<div><div class="rk">RODA NO SEU PC?</div><div class="rt">${esc(txt)}</div></div></div>
+    ${sub && !open ? `<div class="rsub">${esc(sub)}</div>` : ""}${up}<div class="rfoot">${more}</div>${det}</div>`;
+}
+// =================================================================== COMO MELHORAR O PC PARA UM JOGO
+// Placas de vídeo vendidas novas hoje, com a fonte mínima recomendada (watts)
+const GPU_NOW = [["Arc B570",550],["RX 7600",550],["RTX 5050",550],["RTX 4060",550],["RTX 5060",550],["Arc B580",600],["RX 9060 XT",600],["RTX 5060 Ti",600],
+  ["RTX 5070",650],["RX 7800 XT",700],["RX 9070",700],["RX 9070 XT",750],["RTX 5070 Ti",750],["RTX 5080",850],["RTX 5090",1000]];
+const GPU_SC = Object.fromEntries(GPUS);
+// Que processadores encaixam na placa-mãe que a pessoa já tem
+function cpuPlatform(name){
+  const n = String(name||"");
+  let m;
+  if(/^Ryzen/.test(n) && (m = n.match(/Ryzen \d (\d)\d{3}(.*)$/))){
+    if(/U|H|HS|HX/.test(m[2])) return {laptop:true};
+    if(+m[1] >= 7) return {sock:"AM5", list:["Ryzen 5 7600","Ryzen 5 9600X","Ryzen 7 7800X3D","Ryzen 7 9800X3D","Ryzen 9 9900X"], note:"Encaixa na placa-mãe que você já tem (AM5)."};
+    return {sock:"AM4", list:["Ryzen 5 5500","Ryzen 5 5600","Ryzen 7 5700X","Ryzen 7 5700X3D","Ryzen 7 5800X3D"], note:"Encaixa na placa-mãe que você já tem (AM4). Placas antigas podem precisar de atualização de BIOS: peça para a loja ou um técnico conferir."};
+  }
+  if((m = n.match(/^Core i\d-(\d{4,5})([A-Z0-9]*)$/))){
+    if(/U|H|G\d|Y/.test(m[2])) return {laptop:true};
+    const gen = m[1].length===4 ? +m[1][0] : +m[1].slice(0,2);
+    if(gen >= 12) return {sock:"LGA1700", list:["Core i5-12400F","Core i5-13400F","Core i5-14400F","Core i5-14600K","Core i7-14700K"], note:"Encaixa na placa-mãe que você já tem (LGA 1700)."};
+    if(gen >= 10) return {sock:"LGA1200", list:["Core i5-11400F","Core i7-11700K","Core i9-11900K"], note:"Encaixa na placa-mãe que você já tem (LGA 1200). Placas com chipset da série 400 precisam de atualização de BIOS para processadores de 11ª geração."};
+  }
+  return {sock:null};
+}
+const COMBOS = [["Ryzen 5 5600","placa-mãe B550 + memória DDR4"],["Ryzen 5 7600","placa-mãe B650 + memória DDR5"],["Ryzen 7 7800X3D","placa-mãe B650 + memória DDR5"]];
+function storeChips(q){
+  const e = encodeURIComponent(q);
+  return `<div class="buy">${[["KaBuM!","https://www.kabum.com.br/busca/"+encodeURIComponent(q.replace(/\s+/g,"-"))],["Pichau","https://www.pichau.com.br/search?q="+e],
+    ["Mercado Livre","https://lista.mercadolivre.com.br/"+encodeURIComponent(q.replace(/\s+/g,"-"))],["Amazon","https://www.amazon.com.br/s?k="+e]]
+    .map(([n,u])=>`<button data-act="url" data-url="${esc(u)}">${esc(n)}</button>`).join("")}</div>`;
+}
+// Nomes que o jogo pede, como a Steam escreve ("GTX 1060 ou RX 580")
+function reqNames(q, part){
+  if(!q) return "";
+  const n = part==="gpu" ? gpuMatches(q.gpuT).map(x=>x.n) : cpuMatches(q.cpuT).map(x=>x.name);
+  const u = [...new Set(n)].slice(0,3);
+  return u.length ? u.join(" ou ") : (q[part] ? q[part].name : "");
+}
+function upgradeHtml(c, g){
+  const me = c.me || {}, r = c.r || {}, pc = state.settings.pc || {};
+  // alvo: para "pode não rodar", o mínimo (e o recomendado como "ideal"); para "roda no mínimo", o recomendado
+  const parts = c.k==="low" ? c.fail : c.below;
+  const goal = c.k==="low" ? "rodar" : "rodar bem";
+  const out = [];
+  const lap = cpuPlatform(me.cpu && me.cpu.name).laptop;
+  if(lap) out.push(`<div class="upnote">${icon("help","c-warn")} Parece que o seu PC é um <b>notebook</b>. Em notebook só dá para trocar <b>memória RAM</b> e <b>SSD</b>; placa de vídeo e processador vêm soldados.</div>`);
+  for(const part of parts){
+    const need = c.k==="low" ? r.min : r.rec, ideal = c.k==="low" ? r.rec : null;
+    if(part==="gpu" && !lap){
+      const tgt = need && need.gpu ? need.gpu.score : 0, cur = me.gpu ? me.gpu.score : 0;
+      const ok = GPU_NOW.filter(([n])=>GPU_SC[n] >= tgt && GPU_SC[n] > cur*1.15).sort((a,b)=>GPU_SC[a[0]]-GPU_SC[b[0]]);
+      const pick = []; for(const g of ok){ if(pick.length<3 && !pick.some(p=>p[0].split(" ")[0]===g[0].split(" ")[0])) pick.push(g); }
+      const idealS = ideal && ideal.gpu ? ideal.gpu.score : 0;
+      out.push(`<div class="upsec"><div class="uph">${icon("pad")} Placa de vídeo</div>
+        <div class="small">Hoje: <b>${esc(me.gpu?me.gpu.name:pc.gpu||"?")}</b>. Para ${goal}, o jogo pede <b>${esc(reqNames(need,"gpu")||"?")}</b> ou melhor.</div>
+        ${pick.map(([n,w])=>`<div class="upopt"><div class="upn">${esc(n)}${idealS && GPU_SC[n]>=idealS ? ` <span class="tag">roda bem</span>` : ""}</div>
+          <div class="small">${icon("bolt","c-warn")} Precisa de fonte de pelo menos <b>${w} W</b></div>${storeChips("placa de vídeo "+n)}</div>`).join("")}
+        <div class="small" style="margin-top:6px">Confira a potência da sua fonte (vem escrita nela, em W) antes de comprar.</div></div>`);
+    }
+    if(part==="cpu" && !lap){
+      const tgt = need && need.cpu ? need.cpu.score : 0, cur = me.cpu ? me.cpu.score : 0, plat = cpuPlatform(me.cpu && me.cpu.name);
+      const fits = (plat.list||[]).filter(n=>{ const sc = cpuScore(n); return sc && sc.score >= tgt && sc.score > cur*1.15; }).slice(0,2);
+      let body;
+      if(fits.length) body = `<div class="small">${esc(plat.note)}</div>` + fits.map(n=>`<div class="upopt"><div class="upn">${esc(n)}</div>${storeChips("processador "+n)}</div>`).join("");
+      else body = `<div class="small">${plat.sock ? `Nenhum processador que encaixa na sua placa-mãe (${esc(plat.sock)}) chega no que esse jogo pede.` : "O seu processador usa uma placa-mãe antiga, então trocar só ele não resolve."} É preciso trocar <b>processador + placa-mãe</b> e, às vezes, a memória. Combinações que resolvem:</div>`
+        + COMBOS.filter(([n])=>{ const sc = cpuScore(n); return sc && sc.score >= tgt; }).slice(0,2).map(([n,x])=>`<div class="upopt"><div class="upn">${esc(n)}</div><div class="small">+ ${esc(x)}</div>${storeChips("kit "+n)}</div>`).join("");
+      out.push(`<div class="upsec"><div class="uph">${icon("chip")} Processador</div>
+        <div class="small">Hoje: <b>${esc(me.cpu?me.cpu.name:pc.cpu||"?")}</b>. Para ${goal}, o jogo pede <b>${esc(reqNames(need,"cpu")||"?")}</b> ou melhor.</div>${body}</div>`);
+    }
+    if(part==="ram"){
+      const tgt = need && need.ram ? need.ram : 16, sizes = [8,16,32,64], to = sizes.find(x=>x>=tgt) || 64;
+      out.push(`<div class="upsec"><div class="uph">${icon("mem")} Memória RAM</div>
+        <div class="small">Hoje: <b>${esc(pc.ram?pc.ram+" GB":"?")}</b>. O jogo pede <b>${esc(String(tgt))} GB</b>.</div>
+        <div class="upopt"><div class="upn">Chegar a ${to} GB</div><div class="small">O ideal são <b>2 pentes iguais de ${to/2} GB</b>. Confira antes se o seu PC usa memória <b>DDR4</b> ou <b>DDR5</b> (aparece no Gerenciador de Tarefas → Desempenho → Memória).</div>
+        ${storeChips("memória ram "+to+"GB ("+(to/2)+"GBx2)")}</div></div>`);
+    }
+  }
+  if(!out.length) return "";
+  // Lista de conferência: cada peça, o que a pessoa tem, o que o jogo pede e se falta
+  const need0 = c.k==="low" ? r.min : r.rec;
+  const line = (part, label, mine, want) => {
+    const missing = parts.includes(part);
+    return `<div class="ckrow ${missing?"no":"ok"}">${icon(missing?"x":"check")}<div><b>${label}</b><div class="small">Você tem: <b>${esc(mine||"não informado")}</b>${want?` · o jogo pede: <b>${esc(want)}</b>`:""}</div></div><span class="ckst">${missing?"FALTA":"OK"}</span></div>`;
+  };
+  const gName = reqNames(need0,"gpu"), cName = reqNames(need0,"cpu"), rName = need0 && need0.ram ? need0.ram+" GB" : "";
+  const nMiss = parts.length;
+  const head = `<div class="ckbox"><div class="ckt">O que falta no seu PC para ${goal} <b>${esc(g.title)}</b></div>
+    ${line("gpu","Placa de vídeo", me.gpu?me.gpu.name:pc.gpu, gName)}${line("cpu","Processador", me.cpu?me.cpu.name:pc.cpu, cName)}${line("ram","Memória RAM", pc.ram?pc.ram+" GB":"", rName)}
+    <div class="small" style="margin-top:6px">${nMiss===1?"Trocando 1 peça":"Trocando "+nMiss+" peças"} o jogo deve ${goal==="rodar"?"rodar":"rodar bem"}. Veja as opções abaixo:</div></div>`;
+  return `<div class="upbox">${head}${out.join("")}<p class="small" style="margin:8px 0 0">Sugestões aproximadas, com base no que a Steam informa. Em breve o app também vai dizer se é hora de <b>comprar ou esperar</b> cada peça.</p></div>`;
+}
+
+const CPU_HINTS = ["Ryzen 5 5600X","Ryzen 5 2600","Ryzen 5 1600","Ryzen 7 5800X3D","Ryzen 7 9800X3D","Ryzen 5 9600X","Ryzen 7 3700X","Ryzen 3 4100","Ryzen 5 5500U","Ryzen 7 5700U",
+  "Core i3-9100F","Core i5-11400F","Core i5-12600K","Core i5-13600K","Core i7-10700K","Core i7-13700K","Core i7-14700K","Core i9-13900K","Core i5-7400","Core i5-6500","Core i7-7700","Core i3-1115G4","Core i5-1135G7","Core i7-8700","Ryzen 5 5600","Ryzen 5 3600","Ryzen 5 5500","Ryzen 7 5700X","Ryzen 5 7600","Ryzen 7 7800X3D","Ryzen 3 3200G","Ryzen 5 4600G","Ryzen 5 5600G",
+  "Core i3-10100F","Core i5-10400F","Core i5-12400F","Core i5-13400F","Core i5-9400F","Core i7-9700K","Core i7-12700K","Core i5-8400","Core i7-4790","Core i5-4460","Core i3-12100F","Core i5-14600K","FX-8350"];
+function openPC(){
+  const pc = state.settings.pc || {};
+  const rams = [4,6,8,12,16,24,32,48,64].map(v=>`<option value="${v}" ${+pc.ram===v?"selected":""}>${v} GB</option>`).join("");
+  openSheet(`<h2>${icon("pad")} Meu PC</h2>
+    <p class="small">Informe as peças do seu computador. O app compara com o que cada jogo pede e diz se roda.</p>
+    <label for="pcGpu">Placa de vídeo</label><div class="hwrow"><input id="pcGpu" value="${esc(pc.gpu||"")}" placeholder="Ex.: RTX 3060, GTX 1650, RX 580" autocomplete="off" autocapitalize="characters"><button type="button" class="iconbtn" id="gpuFind" aria-label="Procurar placa de vídeo">${icon("search")}</button></div><div id="gpuSug" class="hwsug"></div><div id="gpuOk" class="hwok"></div>
+    <label for="pcCpu">Processador</label><div class="hwrow"><input id="pcCpu" value="${esc(pc.cpu||"")}" placeholder="Ex.: Ryzen 5 5600, i5-10400F" autocomplete="off"><button type="button" class="iconbtn" id="cpuFind" aria-label="Procurar processador">${icon("search")}</button></div><div id="cpuSug" class="hwsug"></div><div id="cpuOk" class="hwok"></div>
+    <label for="pcRam">Memória RAM</label><select id="pcRam"><option value="">Escolha…</option>${rams}</select>
+    <div class="tip" style="margin-top:14px">${icon("help")}<div><b style="color:var(--ink)">Não sabe as peças?</b><br>No Windows, aperte <b>Ctrl + Shift + Esc</b> para abrir o Gerenciador de Tarefas e toque na aba <b>Desempenho</b>. Lá aparecem o processador (CPU), a memória e a placa de vídeo (GPU).</div></div>
+    <div class="row"><button class="primary" id="pcSave">Salvar</button><button id="pcCancel">Cancelar</button>${state.settings.pc?`<button id="pcDel">Apagar</button>`:""}</div>`);
+  // Sugestões enquanto digita (lista própria; a do Android fica transparente e embaralha a tela)
+  const GPU_NAMES = GPUS.map(([n])=>n);
+  const sugFor = (list, v, all) => {
+    const q = normHW(v).trim(); if(all && !q) return list.slice(); if(q.length < (all?1:2)) return [];
+    const words = q.split(" ");
+    // palavras completas precisam bater inteiras; só a última pode estar pela metade ("rx 58" -> RX 580)
+    // o número logo depois de "ryzen"/"i"/"ultra" é a linha (5 = Ryzen 5), então precisa bater exato
+    const tier = (w,i) => /^\d$/.test(w) && /^(ryzen|r|i|ultra)$/.test(words[i-1]||"");
+    const hit = list.filter(n=>{ const k = normHW(n); return words.every((w,i)=> tier(w,i) ? k.includes(" "+words[i-1]+" "+w+" ") : (i===words.length-1 ? k.includes(i ? " "+words[i-1]+" "+w : " "+w) : k.includes(" "+w+" "))); });
+    return all ? hit : hit.slice(0, 6);
+  };
+  const chk = (final) => {
+    const gv = $("#pcGpu").value.trim(), cv = $("#pcCpu").value.trim();
+    const gs = gv && gpuScore(gv), cs2 = cv && cpuScore(cv);
+    const msg = (el, v, ok, okTxt, noTxt, typing) => {
+      el.className = "hwok " + (v ? (ok ? "ok" : (typing ? "" : "no")) : "");
+      el.textContent = !v ? "" : ok ? "✓ "+okTxt : (typing ? "" : noTxt);
+    };
+    msg($("#gpuOk"), gv, gs, gs && "Reconhecida: "+gs.name, "Não reconheci. Escolha uma das sugestões ou escreva o modelo, ex.: RTX 3060.", final!=="gpu" && document.activeElement===$("#pcGpu"));
+    msg($("#cpuOk"), cv, cs2, cs2 && "Reconhecido: "+cs2.name, "Não reconheci. Escreva o modelo, ex.: i5-10400 ou Ryzen 5 5600.", final!=="cpu" && document.activeElement===$("#pcCpu"));
+  };
+  const sug = (inp, box, list) => {
+    const full = box.classList.contains("full"), v = inp.value;
+    let items = full ? sugFor(list, v, true) : (document.activeElement===inp ? sugFor(list, v).filter(n=>n.toLowerCase()!==v.trim().toLowerCase()) : []);
+    const chip = n=>`<button type="button" data-v="${esc(n)}">${esc(n)}</button>`;
+    if(full && !items.length){ box.innerHTML = `<div class="small" style="padding:8px">Nada encontrado com “${esc(v)}”. Apague o texto para ver a lista toda.</div>`; return; }
+    if(full && list===GPU_NAMES){
+      // lista completa de placas: separada por marca, das mais novas/fortes para as mais antigas
+      // ordem por modelo: linha mais nova primeiro (RTX 50, RTX 40…), dentro dela do maior para o menor
+      const rank = n => { const t = n.toUpperCase();
+        if(/^RTX/.test(t)) return 0; if(/^GTX/.test(t)) return 1; if(/^(GT|GTS) /.test(t)) return 2; if(/^(8800|9800)/.test(t)) return 3;
+        if(/^RX \d/.test(t)) return 0; if(/^(RX VEGA|RADEON VII)/.test(t)) return 1; if(/^R9/.test(t)) return 2; if(/^R7/.test(t)) return 3; if(/^HD \d/.test(t)) return 4;
+        if(/^ARC B/.test(t)) return 0; if(/^ARC/.test(t)) return 1; if(/^IRIS/.test(t)) return 2; if(/^UHD/.test(t)) return 3; return 5; };
+      const num = n => +((n.match(/\d{3,4}/)||[0])[0]);
+      const sc = Object.fromEntries(GPUS), brand = n => /^(HD Graphics|UHD|Iris|Arc)/i.test(n) ? "Intel" : /^(GT|GTX|RTX|8800|9800)\b/i.test(n) ? "NVIDIA" : "AMD";
+      box.innerHTML = ["NVIDIA","AMD","Intel"].map(b=>{ const g = items.filter(n=>brand(n)===b).sort((x,y)=> rank(x)-rank(y) || num(y)-num(x) || sc[y]-sc[x]);
+        return g.length ? `<div class="hwgrp">${b}</div>${g.map(chip).join("")}` : ""; }).join("");
+      void 0;
+      return;
+    }
+    box.innerHTML = items.map(chip).join("");
+  };
+  const wire = (inp, box, list, key, findBtn) => {
+    inp.oninput = ()=>{ sug(inp, box, list); chk(); };
+    inp.onfocus = ()=>{ sug(inp, box, list); chk(); };
+    inp.onblur = ()=>setTimeout(()=>{ if(!box.classList.contains("full")) box.innerHTML=""; chk(key); }, 150);
+    box.onmousedown = e=>e.preventDefault(); // não tira o foco do campo ao tocar na sugestão
+    box.onclick = e=>{ const b = e.target.closest("button[data-v]"); if(!b) return; inp.value = b.dataset.v; box.classList.remove("full"); box.innerHTML=""; findBtn.classList.remove("on"); inp.blur(); chk(key); };
+    // Lupa: abre (ou fecha) a lista completa, filtrando pelo que já foi digitado
+    findBtn.onclick = ()=>{
+      const open = !box.classList.contains("full");
+      box.classList.toggle("full", open); findBtn.classList.toggle("on", open);
+      if(open){ sug(inp, box, list); box.scrollTop = 0; } else box.innerHTML = "";
+    };
+  };
+  wire($("#pcGpu"), $("#gpuSug"), GPU_NAMES, "gpu", $("#gpuFind"));
+  wire($("#pcCpu"), $("#cpuSug"), CPU_HINTS, "cpu", $("#cpuFind"));
+  chk("gpu"); chk("cpu");
+  $("#pcCancel").onclick = closeSheet;
+  $("#pcSave").onclick = ()=>{
+    const v = {gpu:$("#pcGpu").value.trim(), cpu:$("#pcCpu").value.trim(), ram:+$("#pcRam").value||null};
+    if(!v.gpu && !v.cpu && !v.ram) return toast("Preencha pelo menos uma peça");
+    state.settings.pc = v; saveState(); closeSheet(); toast("PC salvo! Conferindo os jogos da sua lista…"); render(); refreshReqs();
+  };
+  if($("#pcDel")) $("#pcDel").onclick = ()=>{ delete state.settings.pc; saveState(); closeSheet(); render(); toast("PC apagado"); };
+}
+
+function render(){
+  // chip de promoção
+  const s = saleInfo(), chip=$("#saleChip");
+  if(s.current) chip.innerHTML = `<div class="salechip live">${icon("flame")} <b>${esc(s.current.name)}</b> rolando até ${fmtD(s.current.end)}</div>`;
+  else if(s.next) chip.innerHTML = `<div class="salechip">${icon("clock")} Próxima: <b>${esc(s.next.name)}</b> em ${s.days} dia${s.days===1?"":"s"} (${fmtD(s.next.start)})</div>`;
+  else chip.innerHTML = "";
+
+  $("#banner").innerHTML = offline ? `<div class="banner">Sem conexão agora. Mostrando os últimos preços salvos.</div>` : "";
+
+  const nFree = freeLists().live.length;
+  $("#tabs").innerHTML = `<button data-tab="list" class="${tab==="list"?"on":""}">${icon("cart")} Minha lista${state.games.length?` <span class="small">(${state.games.length})</span>`:""}</button>`+
+    `<button data-tab="free" class="${tab==="free"?"on":""}">${icon("gift")} Grátis${nFree?` <span class="badge">${nFree}</span>`:""}</button>`;
+  if(tab==="free"){ $("#summary").innerHTML=""; $("#list").innerHTML=""; renderFree(); return; }
+  $("#freeView").innerHTML = "";
+
+  const L = $("#list");
+  if(!state.games.length){
+    $("#summary").innerHTML="";
+    L.innerHTML = `<div class="empty"><b>Sua lista está vazia.</b><br><br>Busque um jogo acima. O app diz se é hora de <b style="color:var(--green)">comprar</b> ou de <b style="color:var(--yellow)">esperar</b>, compara as lojas conhecidas no Brasil e mostra para onde o jogo vai.
+      ${(APP || SHARE_OK) ? "" : "<!--"}<div class="tip">${icon("share")}<div><b style="color:var(--ink)">Viu um jogo em outra loja?</b><br>Na Steam, Epic, Xbox, Nuuvem ou no navegador, toque em <b>Compartilhar</b> e escolha o <b>Compro ou Espero</b>.</div></div>${(APP || SHARE_OK) ? "" : "-->"}
+      <button class="linkbtn" data-act="import">${icon("download")} Tem lista de desejos na Steam? Importar</button></div>`;
+    return;
+  }
+  const rows = state.games.map(g=>({g, a:analyze(g)}));
+  rows.sort((x,y)=> (ORDER[x.a.kind]-ORDER[y.a.kind]) || x.g.title.localeCompare(y.g.title));
+  const c = k => rows.filter(r=>r.a.kind===k).length;
+  const loading = busy.details||busy.steam||busy.itad;
+  $("#summary").innerHTML =
+    `<span class="pill"><span class="dot g"></span> <b>${c("buy")+c("buy2")}</b> pra comprar</span>`+
+    `<span class="pill"><span class="dot y"></span> <b>${c("wait")}</b> pra esperar</span>`+
+    (c("gp") ? `<span class="pill"><span class="dot b"></span> <b>${c("gp")}</b> no Game Pass</span>` : "")+
+    (loading||busy.gp ? `<span class="pill"><span class="spin"></span> ${busy.gp&&!loading?"conferindo Game Pass…":"atualizando preços…"}</span>` : "");
+
+  L.innerHTML = rows.map(({g,a})=>{
+    const img = g.thumb ? `<img src="${esc(g.thumb)}" alt="" loading="lazy" onerror="this.style.display='none'">` : "";
+    const tags = [];
+    if(a.gp) tags.push(`<span class="tag gp">PC Game Pass</span>`);
+    if(a.sc && a.sc.ok===false) tags.push(`<span class="tag">fora da Steam na sua região</span>`);
+    let verdict, prices="";
+    if(a.src==="itad"){
+      const M = v => fmtMoney(v, a.cur);
+      const bt = buyType(a.bd), bl = buyLabel(bt);
+      const buying = a.kind==="buy"||a.kind==="buy2";
+      // 1) Resultado
+      let main = "";
+      if(a.kind==="gp") main = "";
+      else if(a.best===0) main = `<div class="rline">Na <b>${esc(a.bd.name)}</b></div>`;
+      else if(buying) main = `<div class="rline">Compre na <b>${esc(a.bd.name)}</b> por <b>${esc(M(a.best))}</b></div>` +
+          (a.saveVsSteam>0.009 && a.bd.shop!==61 ? `<div class="rsave">Você economiza ${esc(M(a.saveVsSteam))} em relação ao preço de hoje na Steam.</div>`
+           : a.save>0.009 ? `<div class="rsave">Você economiza ${esc(M(a.save))} em relação ao preço normal.</div>` : "");
+      else main = `<div class="rline">Mais barato hoje: <b>${esc(a.bd.name)}</b>, ${esc(M(a.best))}</div>`;
+      const label = a.kind==="gp" ? "" : `<div class="blabel">${icon(bl.ic, bl.c)} ${esc(bl.txt)}</div>`;
+      const cta = a.kind==="gp" ? "" : `<button class="${buying?"primary":""} cta" data-act="shop" data-i="0">${buying?icon("cart")+" ":""}Ver oferta na ${esc(a.bd.name)}</button>`;
+      verdict = `<div class="verdict ${a.kind} big"><div class="v">${icon(a.hic)}${esc(a.head)}</div>${main}${label}
+        <div class="why">${a.why.map(x=>`<p>${esc(x)}</p>`).join("")}</div>${cta}</div>`;
+      // 2) Lojas da mais cara para a mais barata
+      const order = a.deals.map((d,i)=>({d,i})).sort((x,y)=> (y.d.price-x.d.price) || (y.i-x.i));
+      const rowsH = order.map(({d,i})=>{
+        const pct = a.ref>0 ? Math.round((1-d.price/a.ref)*100) : 0;
+        const pctTxt = pct>=1 ? `${pct}% mais barato` : (pct<=-1 ? `${-pct}% mais caro` : "preço normal");
+        const t = buyType(d), l = buyLabel(t), key = g.gameID+":"+i, open = openInfo.has(key);
+        return `<div class="shop${i===0?" best":""}">
+          <button class="shoptop" data-act="shop" data-i="${i}">
+            <span class="sn">${esc(d.name)}${i===0?`<small>${icon("star")} melhor</small>`:""}</span>
+            <span class="sp">${esc(M(d.price))}</span>
+            <span class="sd ${pct>=1?"ok":""}">${pctTxt}${d.voucher?` · cupom ${esc(d.voucher)}`:""}</span>
+            <span class="sr">abrir ${icon("right")}</span>
+          </button>
+          <div class="blabel small">${icon(l.ic, l.c)} ${esc(l.txt)}
+            <button class="more" data-act="info" data-key="${esc(key)}">${open?icon("up")+" Menos detalhes":icon("down")+" Mais detalhes"}</button></div>
+          ${open?`<div class="help">${buyHelp(t, d.name)}</div>`:""}
+        </div>`;
+      }).join("");
+      const normal = a.ref>0 ? `<div class="normal">Preço normal ${a.refTxt}: <b>${esc(M(a.ref))}</b> · menor preço da história: <b>${esc(M(a.low))}</b></div>` : "";
+      prices = `<div class="shops"><div class="sect">Preço em cada loja <span>(da mais cara para a mais barata)</span></div>${normal}${rowsH}</div>`;
+    } else if(a.kind==="loading" && !a.v){
+      verdict = `<div class="verdict loading"><span class="spin"></span> Buscando preços…</div>`;
+    } else {
+      const vi = {buy:"check",buy2:"thumb",wait:"hour",gp:"pad",loading:"help"}[a.kind];
+      verdict = `<div class="verdict ${a.kind}"><div class="v">${icon(vi)}${esc(a.v)}</div><div>${esc(a.why)}</div></div>`;
+      const steamBox = a.po
+        ? `<div class="price"><div class="k">Steam (${esc(state.settings.cc.toUpperCase())})</div><div class="val">${esc(a.po.final_formatted)}${a.steamDisc?`<span class="disc">−${a.steamDisc}%</span>`:""}</div>${a.steamDisc&&a.po.initial_formatted?`<div class="sub"><s>${esc(a.po.initial_formatted)}</s></div>`:""}</div>`
+        : (a.sc && a.sc.free ? `<div class="price"><div class="k">Steam</div><div class="val">Grátis</div></div>` : "");
+      // Se a Steam da região sai mais barata que a melhor oferta convertida (preço regional), ela é a melhor
+      const steamWins = a.steamWins;
+      const bestBox = steamWins
+        ? `<div class="price"><div class="k">Melhor agora</div><div class="val">${esc(a.po.final_formatted)}${a.steamDisc?`<span class="disc">−${a.steamDisc}%</span>`:""}</div><div class="sub">na Steam (${esc(state.settings.cc.toUpperCase())})${a.steamDisc&&a.po.initial_formatted?` · <s>${esc(a.po.initial_formatted)}</s>`:""}</div></div>`
+        : a.bestDeal && isFinite(a.best)
+        ? `<div class="price"><div class="k">Melhor agora</div><div class="val">${money(a.best).main}${a.curDisc?`<span class="disc">−${a.curDisc}%</span>`:""}</div><div class="sub">na ${esc(storeName(a.bestDeal.storeID))}${money(a.best).sub?`<br>${money(a.best).sub}`:""}</div></div>` : "";
+      // Recorde na moeda da região: preço cheio local menos o maior desconto já visto (respeita o preço regional)
+      const fullLocal = a.po ? (a.po.initial||a.po.final)/100 : null;
+      let lowMain, lowUsdSub;
+      if(fullLocal && a.maxDisc>0){
+        const [code, loc] = localCur();
+        const est = fullLocal*(1-a.maxDisc/100);
+        lowMain = "≈ " + est.toLocaleString(loc,{style:"currency",currency:a.po.currency||code});
+        lowUsdSub = usd(a.low);
+      } else { const m=money(a.low); lowMain=m.main; lowUsdSub=m.sub; }
+      const lowBox = isFinite(a.low)
+        ? `<div class="price"><div class="k">Recorde</div><div class="val">${lowMain}${a.maxDisc?`<span class="disc" style="background:var(--muted)">−${a.maxDisc}%</span>`:""}</div><div class="sub">${a.lowDate?`${MESES[a.lowDate.getMonth()]}/${a.lowDate.getFullYear()}`:""}${lowUsdSub?`${a.lowDate?"<br>":""}${lowUsdSub}`:""}</div></div>` : "";
+prices = `<div class="prices">${steamWins?"":steamBox}${bestBox}${lowBox}</div>`;
+    }
+    const acts = [];
+    const _steamWins = !!a.steamWins || a.src==="itad";
+    if(a.bestDeal && !_steamWins) acts.push(`<button data-act="deal" data-deal="${esc(a.bestDeal.dealID)}">${icon("cart")} Ver oferta</button>`);
+    if(g.steamAppID && a.src!=="itad") acts.push(`<button data-act="steam">${_steamWins?icon("cart")+" Ver na Steam":"Steam"}</button>`);
+    acts.push(`<button class="ghost" data-act="del">Remover</button>`);
+    return `<div class="card" data-id="${esc(g.gameID)}">
+      <div class="top">${img}<div style="min-width:0"><div class="name">${esc(g.title)}</div><div class="tags">${tags.join("")}</div></div></div>
+      ${verdict}${runLineHtml(g)}${prices}
+      <div class="acts">${acts.join("")}</div>
+    </div>`;
+  }).join("");
+}
+
+$("#list").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-act]"); if(!b) return;
+  if(b.dataset.act==="import") return openImport();
+  if(b.dataset.act==="pc") return openPC();
+  if(b.dataset.act==="url") return openUrl(b.dataset.url);
+  const id = b.closest(".card").dataset.id;
+  const g = state.games.find(x=>x.gameID===id); if(!g) return;
+  const act = b.dataset.act;
+  if(act==="deal") openUrl("https://www.cheapshark.com/redirect?dealID="+b.dataset.deal);
+  if(act==="steam") openUrl("https://store.steampowered.com/app/"+g.steamAppID);
+  if(act==="info"){ const k=b.dataset.key; if(openInfo.has(k)) openInfo.delete(k); else openInfo.add(k); render(); return; }
+  if(act==="shop"){ const a=analyze(g), d=a.deals && a.deals[+b.dataset.i]; if(d) openShop(d, g, b); }
+  if(act==="del"){
+    if(b.dataset.armed){ state.games = state.games.filter(x=>x.gameID!==id); saveState(); render(); toast("Removido da lista"); }
+    else { b.dataset.armed="1"; b.textContent="Toque de novo p/ remover"; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="Remover"; } },3000); }
+  }
+});
+// Link da oferta (o IsThereAnyDeal costuma mandar); se faltar, abre a busca da própria loja
+function shopUrl(d, g){
+  if(d.url) return d.url;
+  const q = encodeURIComponent(g.title);
+  if(d.shop===61 && g.steamAppID) return "https://store.steampowered.com/app/"+g.steamAppID;
+  const S = {61:"https://store.steampowered.com/search/?term=", 50:"https://www.nuuvem.com/br-pt/catalog/search/", 16:"https://store.epicgames.com/pt-BR/browse?q=",
+    35:"https://www.gog.com/pt/games?query=", 48:"https://www.xbox.com/pt-BR/search?q=", 52:"https://www.ea.com/pt-br/search?q=", 62:"https://store.ubisoft.com/br/search?q=",
+    4:"https://www.google.com/search?q=battle.net+", 37:"https://www.humblebundle.com/store/search?search=", 6:"https://www.fanatical.com/pt/search?search=",
+    36:"https://www.greenmangaming.com/search?query="};
+  return (S[d.shop] || ("https://www.google.com/search?q="+encodeURIComponent(d.name+" ")) ) + q;
+}
+// Microsoft Store: o link dela abre a loja do Windows, que no celular não mostra jogo nem preço.
+// Então descobrimos o código do jogo na Microsoft e abrimos a página dele no site do Xbox, que mostra tudo.
+const XBOX_LOC = {br:"pt-BR", us:"en-US", pt:"pt-PT", mx:"es-MX", ar:"es-AR", cl:"es-CL", co:"es-CO", uk:"en-GB", de:"de-DE"};
+async function openShop(d, g, btn){
+  if(d.shop!==48) return openUrl(shopUrl(d, g));
+  const loc = XBOX_LOC[state.settings.cc] || "pt-BR";
+  let id = g.msID;
+  if(!id && g.itadID){
+    const old = btn && btn.innerHTML; if(btn) btn.style.opacity=".6";
+    try{
+      const r = await withTimeout(postJSON(ITAD+"lookup/shop/48/id/v1", [g.itadID]), 6000, null);
+      const arr = r && r[g.itadID];
+      if(arr && arr.length){ id = String(arr[0]).toUpperCase(); g.msID = id; saveState(); }
+    }catch(e){}
+    if(btn) btn.style.opacity="";
+  }
+  openUrl(id ? `https://www.xbox.com/${loc}/games/store/x/${id}` : `https://www.xbox.com/${loc}/search?q=${encodeURIComponent(g.title)}`);
+}
+function openUrl(u){ if(APP) window.Android.openUrl(u); else window.open(u,"_blank"); }
+
+// ------------------------------------------------------------ busca
+// Abreviações comuns entre jogadores -> nome como aparece nas lojas
+const ALIASES = {gta:"grand theft auto", rdr:"red dead redemption", rdr2:"red dead redemption 2", cod:"call of duty",
+  cs:"counter-strike", cs2:"counter-strike 2", csgo:"counter-strike", ac:"assassin's creed", ff:"final fantasy",
+  re:"resident evil", mk:"mortal kombat", nfs:"need for speed", gow:"god of war", tlou:"the last of us",
+  bg3:"baldur's gate 3", fh4:"forza horizon 4", fh5:"forza horizon 5", ets2:"euro truck simulator 2",
+  ats:"american truck simulator", ds:"dark souls", ds3:"dark souls iii", er:"elden ring", mgs:"metal gear solid",
+  hk:"hollow knight", r6:"rainbow six siege", fifa:"ea sports fc", cp2077:"cyberpunk 2077", tw3:"the witcher 3",
+  dbd:"dead by daylight", mhw:"monster hunter world", sf6:"street fighter 6", hzd:"horizon zero dawn",
+  kcd2:"kingdom come deliverance ii", poe:"path of exile", pz:"project zomboid", sot:"sea of thieves"};
+// Nomes em português (ou como o povo chama) -> nome nas lojas
+const PT_NAMES = {"homem aranha":"spider-man","homem-aranha":"spider-man","deus da guerra":"god of war","o ultimo de nos":"the last of us","ultimo de nos":"the last of us",
+  "velozes":"need for speed","corrida de rua":"need for speed","fifa":"ea sports fc","futebol ea":"ea sports fc","batman cavaleiro":"batman arkham","cavaleiro arkham":"batman arkham knight",
+  "credo assassino":"assassin's creed","assassinos":"assassin's creed","harry potter":"hogwarts legacy","senhor dos aneis":"lord of the rings",
+  "jogo do caminhao":"euro truck simulator 2","caminhao":"truck simulator","simulador de caminhao":"euro truck simulator 2","fazenda":"farming simulator","simulador de fazenda":"farming simulator",
+  "simulador de onibus":"bus simulator","onibus":"bus simulator","guerra mundial":"call of duty world war","zumbi":"zombie","zumbis":"zombie","sobrevivencia":"survival",
+  "cidade":"cities skylines","construir cidade":"cities skylines","the sims":"the sims 4","sims":"the sims 4","carro bola":"rocket league",
+  "tartarugas ninja":"teenage mutant ninja turtles","cavaleiros do zodiaco":"saint seiya","dragon bola":"dragon ball","naruto":"naruto storm","jogo do polvo":"squid game",
+  "resident":"resident evil","mortal":"mortal kombat","minecraft java":"minecraft","mine":"minecraft","cs":"counter-strike 2"};
+Object.assign(ALIASES, {gtav:"grand theft auto v", gta5:"grand theft auto v", gtaiv:"grand theft auto iv", gta4:"grand theft auto iv",
+  "2k":"nba 2k", pes:"efootball", efootball:"efootball", lol:"league of legends", tf2:"team fortress 2", l4d2:"left 4 dead 2", hl:"half-life",
+  ets:"euro truck simulator 2", fs25:"farming simulator 25", fs22:"farming simulator 22", rl:"rocket league", ff7:"final fantasy vii", ff16:"final fantasy xvi",
+  re4:"resident evil 4", re2:"resident evil 2", mh:"monster hunter", mhwilds:"monster hunter wilds", dmc:"devil may cry", sw:"star wars", bf:"battlefield",
+  bf6:"battlefield 6", bo6:"call of duty black ops 6", bo7:"call of duty black ops 7", mw3:"call of duty modern warfare iii", pubg:"pubg battlegrounds",
+  tlou2:"the last of us part ii", hl2:"half-life 2", dbz:"dragon ball", tes:"elder scrolls", skyrim:"the elder scrolls v skyrim", tw:"the witcher", w3:"the witcher 3"});
+function deaccent(t){ return String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(); }
+function expandQuery(q){
+  let t = deaccent(q).trim().replace(/\s+/g," ");
+  // frase inteira em português primeiro ("homem aranha"), depois palavra por palavra (gta, rdr2…)
+  const keys = Object.keys(PT_NAMES).sort((a,b)=>b.length-a.length);
+  for(const k of keys){ if(t===k || (k.includes(" ") && t.includes(k))) { t = t.replace(k, PT_NAMES[k]); break; } }
+  return t.split(" ").map(w=>ALIASES[w]||w).join(" ");
+}
+// Jogos muito buscados: usados para corrigir erros de digitação ("eldem rign" -> Elden Ring)
+const POPULAR = ["Elden Ring","Minecraft","Grand Theft Auto V","Red Dead Redemption 2","Cyberpunk 2077","The Witcher 3: Wild Hunt","Baldur's Gate 3","Hogwarts Legacy",
+  "Counter-Strike 2","Call of Duty","EA Sports FC 26","NBA 2K26","Forza Horizon 5","Forza Horizon 4","Euro Truck Simulator 2","American Truck Simulator","Farming Simulator 25",
+  "Resident Evil 4","Resident Evil Village","Resident Evil 2","Assassin's Creed Shadows","Assassin's Creed Valhalla","Assassin's Creed Mirage","Far Cry 6","God of War",
+  "God of War Ragnarök","Marvel's Spider-Man Remastered","Marvel's Spider-Man 2","Marvel's Spider-Man: Miles Morales","The Last of Us Part I","The Last of Us Part II Remastered",
+  "Horizon Zero Dawn","Horizon Forbidden West","Ghost of Tsushima","Days Gone","Uncharted: Legacy of Thieves Collection","Death Stranding","Sekiro: Shadows Die Twice",
+  "Dark Souls III","Dark Souls Remastered","Hollow Knight","Hollow Knight: Silksong","Hades","Hades II","Stardew Valley","Terraria","Valheim","Rust","ARK: Survival Ascended",
+  "The Forest","Sons of the Forest","Subnautica","Project Zomboid","7 Days to Die","Dead by Daylight","Phasmophobia","Lethal Company","Among Us","Fall Guys","Rocket League",
+  "Monster Hunter Wilds","Monster Hunter: World","Street Fighter 6","Mortal Kombat 1","Tekken 8","Dragon Ball: Sparking! Zero","Naruto x Boruto Ultimate Ninja Storm Connections",
+  "Battlefield 6","Battlefield 2042","Rainbow Six Siege","PUBG: Battlegrounds","Apex Legends","Destiny 2","Warframe","Helldivers 2","Palworld","Sea of Thieves",
+  "No Man's Sky","Starfield","Fallout 4","Fallout 76","The Elder Scrolls V: Skyrim","The Elder Scrolls IV: Oblivion Remastered","Mass Effect Legendary Edition",
+  "Star Wars Jedi: Survivor","Star Wars Outlaws","Batman: Arkham Knight","Batman: Arkham Asylum","Mafia: Definitive Edition","Mafia: The Old Country","Mafia II",
+  "Sleeping Dogs","Watch Dogs 2","Watch Dogs: Legion","Need for Speed Heat","Need for Speed Unbound","Need for Speed Most Wanted","The Crew Motorfest","F1 25",
+  "Gran Turismo","Assetto Corsa","Assetto Corsa Competizione","BeamNG.drive","Cities: Skylines II","Cities: Skylines","The Sims 4","Planet Coaster 2","Planet Zoo",
+  "Civilization VII","Sid Meier's Civilization VI","Age of Empires II","Age of Empires IV","Total War: Warhammer III","Crusader Kings III","Stellaris","Hearts of Iron IV",
+  "Frostpunk 2","Manor Lords","Factorio","Satisfactory","RimWorld","Kingdom Come: Deliverance II","Clair Obscur: Expedition 33","Black Myth: Wukong","Lies of P",
+  "Final Fantasy VII Remake Intergrade","Final Fantasy VII Rebirth","Final Fantasy XVI","Persona 5 Royal","Metaphor: ReFantazio","Yakuza: Like a Dragon","Like a Dragon: Infinite Wealth",
+  "Devil May Cry 5","Doom Eternal","Doom: The Dark Ages","Half-Life 2","Half-Life: Alyx","Portal 2","Left 4 Dead 2","Team Fortress 2","Dota 2","It Takes Two","Split Fiction",
+  "A Way Out","Cuphead","Celeste","Dave the Diver","Balatro","Vampire Survivors","Slay the Spire","Dying Light 2","Dying Light: The Beast","Alan Wake 2","Control",
+  "Silent Hill 2","Outlast","Five Nights at Freddy's","Hitman World of Assassination","Dishonored 2","Prey","Deathloop","S.T.A.L.K.E.R. 2: Heart of Chornobyl","Metro Exodus",
+  "Atomic Heart","Indiana Jones and the Great Circle","Wolfenstein II","Borderlands 3","Borderlands 4","Tiny Tina's Wonderlands","Diablo IV","Path of Exile 2","Grim Dawn",
+  "Lords of the Fallen","Remnant II","Wo Long: Fallen Dynasty","Nioh 2","Elden Ring Nightreign","Ready or Not","Squad","Arma 3","Escape from Tarkov","Hunt: Showdown 1896",
+  "Microsoft Flight Simulator 2024","Bus Simulator 21","Train Sim World","Hogwarts Legacy","Lego Star Wars: The Skywalker Saga","Sonic Frontiers","Mega Man 11","Pac-Man World Re-Pac"];
+// Distância entre palavras (letra trocada, faltando, sobrando ou invertida conta 1)
+function lev(a,b){ const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  const d=Array.from({length:m+1},(_,i)=>{ const r=new Array(n+1).fill(0); r[0]=i; return r; }); for(let j=0;j<=n;j++) d[0][j]=j;
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++){ const c=a[i-1]===b[j-1]?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1); }
+  return d[m][n]; }
+function simpleT(t){ return deaccent(t).replace(/['’]/g,"").replace(/[:.,!?™®-]/g," ").replace(/\s+/g," ").trim(); }
+// "Você quis dizer…?": o jogo popular mais parecido com o que a pessoa digitou (ou null)
+function didYouMean(q){
+  const t = simpleT(q); if(t.length<4) return null;
+  let best=null, bd=1e9;
+  for(const title of POPULAR){
+    const s2 = simpleT(title);
+    let d = lev(t, s2);
+    for(let k=-1;k<=2;k++){ const L=t.length+k; if(L>0 && L<s2.length) d = Math.min(d, lev(t, s2.slice(0, L)) + 0.5); } // começo do nome ("eldem" -> Elden Ring)
+    if(d < bd){ bd=d; best=title; }
+  }
+  const lim = t.length<6 ? 1 : (t.length<10 ? 2 : 3);
+  if(!(best && bd>0 && bd<=lim)) return null;
+  // Devolve só o começo do nome, com o mesmo número de palavras digitadas ("asasins creed" -> "Assassin's Creed")
+  const words = best.split(" "), n = t.split(" ").length;
+  return words.length > n ? words.slice(0, n).join(" ").replace(/[:\-–]$/,"") : best;
+}
+
+// Jogos muito procurados que ainda não existem para PC (mensagem melhor que "nada encontrado")
+function consoleOnlyHint(q){
+  if(/\b(gta|grand theft auto)\b/i.test(q))
+    return "O GTA VI saiu em 19/nov/2026 só para PS5 e Xbox Series. A Rockstar ainda não anunciou a versão de PC — quando ela chegar, vai aparecer aqui.";
+  return "";
+}
+
+async function steamSearch(term){
+  const j = await getJSON("https://store.steampowered.com/api/storesearch/?l=portuguese&cc="+state.settings.cc+"&term="+encodeURIComponent(term));
+  return (j.items||[]).filter(i=>i.type==="app" && !NOT_GAME.test(i.name||""));
+}
+function steamPriceTxt(it){
+  if(!it.price) return "Fora de venda";
+  const [code, loc] = localCur();
+  return (it.price.final/100).toLocaleString(loc,{style:"currency",currency:it.price.currency||code});
+}
+
+let lastResults = {};
+let searchSeq = 0, typeTimer = null;
+$("#searchForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  clearTimeout(typeTimer);
+  const q = $("#q").value.trim(); if(!q) return;
+  $("#q").blur();
+  runSearch(q, false);
+});
+// Sugestões enquanto digita (como no Google): espera a pessoa parar de digitar um instante
+$("#q").addEventListener("input", ()=>{
+  clearTimeout(typeTimer);
+  const q = $("#q").value.trim();
+  if(q.length < 3){ searchSeq++; if($("#results").dataset.live) { $("#results").innerHTML=""; delete $("#results").dataset.live; } return; }
+  // Já buscou isso há pouco? Mostra na hora, sem esperar
+  const hit = qCache.get(expandQuery(q));
+  if(hit && Date.now()-hit.t < 15*60e3) return runSearch(q, true);
+  typeTimer = setTimeout(()=>runSearch(q, true), 220);
+});
+// Buscas recentes ficam guardadas por 15 min: repetir (ou apagar e redigitar) é instantâneo
+const qCache = new Map();
+async function runSearch(q, live, fixedFrom, note){
+  const seq = ++searchSeq;
+  const stale = () => seq !== searchSeq;
+  const R = $("#results");
+  if(live) R.dataset.live = "1"; else delete R.dataset.live;
+  const exp = expandQuery(q);
+  const hint = consoleOnlyHint(fixedFrom||q);
+
+  // Monta a lista de resultados (chamada mais de uma vez: primeiro só Steam, depois completa)
+  const paint = (st, it, s2i, ch, approx) => {
+    lastResults = {};
+    const items = [], steamIds = new Set(), itadIds = new Set();
+    st.forEach(x=>{
+      const key="s:"+x.id; steamIds.add(String(x.id));
+      const iid = s2i[String(x.id)] || null; if(iid) itadIds.add(iid);
+      lastResults[key] = {gameID:null, steamAppID:String(x.id), itadID:iid, title:x.name, thumb:x.tiny_image};
+      items.push({key, title:x.name, thumb:x.tiny_image, priceTxt:"Steam: "+steamPriceTxt(x), itadID:iid});
+    });
+    it.forEach(x=>{
+      if(itadIds.has(x.id)) return;
+      itadIds.add(x.id);
+      const key="i:"+x.id, a=x.assets||{}, thumb=a.banner145||a.banner300||a.banner400||a.boxart||"";
+      lastResults[key] = {gameID:"itad-"+x.id, steamAppID:null, itadID:x.id, title:x.title, thumb};
+      items.push({key, title:x.title, thumb, priceTxt:"", itadID:x.id});
+    });
+    ch.forEach(x=>{
+      if(x.steamAppID && steamIds.has(String(x.steamAppID))) return;
+      const key="c:"+x.gameID, m=money(x.cheapest);
+      lastResults[key] = {gameID:x.gameID, steamAppID:x.steamAppID||null, title:x.external, thumb:x.thumb};
+      items.push({key, title:x.external, thumb:x.thumb, priceTxt:"a partir de "+m.main+(m.sub?` (${m.sub})`:"")});
+    });
+    if(!items.length) return items;
+    const top = (note ? `<div class="res small sharenote">${icon("share")} ${esc(note)}</div>` : "") +
+                (hint ? `<div class="res" style="color:var(--yellow)">${esc(hint)}</div>` : "") +
+                (fixedFrom ? `<div class="res small">Não achei “${esc(fixedFrom)}”. Você quis dizer <b style="color:var(--ink)">${esc(q)}</b>?</div>` : "") +
+                (approx ? `<div class="res small">Não achei exatamente “${esc(q)}”. Talvez seja um destes:</div>` : "");
+    R.innerHTML = `<div class="results">${top}${items.map(x=>{
+      const g = lastResults[x.key];
+      const has = isInList(g);
+      const cached = x.itadID && searchPriceHtml(x.itadID);
+      return `<div class="res">
+        <img src="${esc(x.thumb)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+        <div class="t"><div>${esc(x.title)}</div><div data-price="${esc(x.itadID||"")}">${cached ? cached : x.itadID?`<span class="spin"></span> ${esc(x.priceTxt||"buscando preços…")}`:esc(x.priceTxt)}</div></div>
+        <button ${has?"disabled":""} class="${has?"":"add"}" data-add="${esc(x.key)}">${has?"Na lista":"+ Adicionar"}</button>
+      </div>`;}).join("")}<div class="res"><button class="ghost" id="closeRes" style="margin-left:auto">Fechar</button></div></div>`;
+    return items;
+  };
+
+  // Já buscou isso agora há pouco? Mostra na hora
+  const hit = qCache.get(exp);
+  if(hit && Date.now()-hit.t < 15*60e3){
+    const items = paint(hit.st, hit.it, hit.s2i, hit.ch, hit.approx);
+    if(items.length){ fillSearchPrices(items, R, stale); return; }
+  }
+  if(!live || !R.innerHTML) R.innerHTML = `<div class="results"><div class="res"><span class="spin"></span>&nbsp; Buscando “${esc(q)}”…</div></div>`;
+
+  try{
+    // Steam e IsThereAnyDeal ao mesmo tempo; a tela não espera o mais lento
+    const itP = withTimeout(itadSearch(exp), 8000, null);
+    let st = await withTimeout(steamSearch(exp).catch(()=>[]), 15000, []);
+    if(!st.length && exp!==deaccent(q).trim()) st = await withTimeout(steamSearch(q).catch(()=>[]), 15000, []);
+    if(stale()) return;
+    // 1ª pintura: resultados da Steam (com os números já conhecidos de buscas anteriores)
+    const known = {}; st.forEach(x=>{ const k=cache.s2i && cache.s2i[String(x.id)]; if(k) known[String(x.id)]=k; });
+    if(st.length) paint(st, [], known, [], false);
+    // Enquanto isso: descobre o número de cada jogo no IsThereAnyDeal (só os que ainda não conhece)
+    const unknown = st.map(x=>String(x.id)).filter(id=>!(cache.s2i && id in cache.s2i));
+    const lkP = unknown.length ? withTimeout(itadIdsBySteam(unknown).catch(()=>({})), 6000, {}) : Promise.resolve({});
+    let [it, found] = await Promise.all([itP, lkP]);
+    cache.s2i = cache.s2i || {}; Object.assign(cache.s2i, found); saveCache();
+    const s2i = Object.assign({}, known, found);
+    const itadDown = it===null;
+    let ch = [];
+    if(itadDown && !st.length) ch = await withTimeout(cs("games?limit=15&title="+encodeURIComponent(exp)).catch(()=>[]), 10000, []); // IsThereAnyDeal fora do ar: usa a busca antiga
+    it = it || [];
+    // Nada? Tenta sem a última palavra ("gta xi" -> "grand theft auto") e mostra como sugestão
+    let approx = false;
+    if(!st.length && !it.length && !ch.length){
+      const words = exp.split(" ");
+      if(words.length>1){
+        const shorter = words.slice(0,-1).join(" ");
+        st = await steamSearch(shorter).catch(()=>[]);
+        if(!st.length) it = (await withTimeout(itadSearch(shorter), 8000, null)) || [];
+        approx = !!(st.length || it.length);
+      }
+    }
+    if(stale()) return;
+    const items = paint(st, it, s2i, ch, approx);
+    if(!items.length){
+      // Erro de digitação? Procura o jogo popular mais parecido e busca por ele
+      const dym = !fixedFrom && !hint ? didYouMean(q) : null;
+      if(dym) return runSearch(dym, live, q, note);
+      R.innerHTML = `<div class="results"><div class="res"><div>${hint ? esc(hint) :
+        `Não achei “${esc(q)}” à venda para PC.<br><span class="small">Confira o nome. Dá para usar abreviações como GTA, RDR2, COD, CS2, BG3. Se for um lançamento de console, ele pode ainda não ter versão de PC.</span>`}</div></div>
+        <div class="res"><button class="ghost" id="closeRes" style="margin-left:auto">Fechar</button></div></div>`;
+      return;
+    }
+    if(!itadDown) { qCache.set(exp, {t:Date.now(), st, it, s2i, ch, approx}); if(qCache.size>60) qCache.delete(qCache.keys().next().value); }
+    fillSearchPrices(items, R, stale);
+  }catch(err){
+    if(stale()) return;
+    R.innerHTML = `<div class="results"><div class="res">Não consegui buscar agora (${esc(err.message)}). Confira a internet e tente de novo.</div></div>`;
+  }
+}
+
+function isInList(g){
+  return state.games.some(x => (g.gameID && x.gameID===g.gameID) || (g.steamAppID && x.steamAppID && String(x.steamAppID)===String(g.steamAppID)) || (g.itadID && x.itadID===g.itadID));
+}
+
+// Busca do IsThereAnyDeal (só jogos). null = serviço fora do ar
+async function itadSearch(term){
+  try{
+    const r = await getJSON(ITAD+"games/search/v1?results=15&title="+encodeURIComponent(term));
+    return (r||[]).filter(x=>x && x.id && (!x.type || x.type==="game") && !x.mature && !NOT_GAME.test(x.title||""));
+  }catch(e){ return null; }
+}
+// Preenche "Melhor: Nuuvem R$ 129,90 · ativa na Steam" em cada resultado da busca
+// Texto de preço de um resultado ("A partir de R$ … na Nuuvem · 🔑 código para a Steam"), ou "" se ainda não sabe
+function searchPriceHtml(id, fresh){
+  const ic = cache.itad && cache.itad[state.settings.cc], it = ic && ic[id];
+  if(!it || (Date.now()-it.t > (fresh||6*H))) return "";
+  if(!it.deals || !it.deals.length) return "Fora de venda nas lojas conhecidas";
+  const d = it.deals[0], st = it.deals.find(x=>x.shop===61);
+  const ref = st && st.regular ? st.regular : 0;
+  const pct = ref>0 ? Math.round((1-d.price/ref)*100) : 0;
+  const l = buyLabel(buyType(d));
+  const how = l.short;
+  return `<span class="best">A partir de ${esc(fmtMoney(d.price,d.cur))}${pct>=1?` (${pct}% abaixo do preço normal)`:""}</span><br>na ${esc(d.name)} · ${icon(l.ic, l.c)} ${esc(how)}`;
+}
+// Preenche o preço de cada resultado: o que já está guardado aparece na hora; o resto vem numa consulta só
+async function fillSearchPrices(items, R, stale){
+  const cc = state.settings.cc;
+  cache.itad[cc] = cache.itad[cc] || {};
+  const ids = [...new Set(items.map(x=>x.itadID).filter(Boolean))].filter(id=>!searchPriceHtml(id));
+  if(ids.length){
+    let res = {};
+    try{ res = await withTimeout(itadPrices(ids, cc), 15000, {}); }catch(e){}
+    ids.forEach(id=>{ if(!res[id]) res[id] = {t:Date.now(), deals:[], low:null}; }); // sem oferta nas lojas conhecidas
+    Object.assign(cache.itad[cc], res); saveCache();
+  }
+  if(stale && stale()) return; // a pessoa já digitou outra coisa
+  R.querySelectorAll("[data-price]").forEach(el=>{
+    const id = el.dataset.price; if(!id) return;
+    const html = searchPriceHtml(id, 24*H);
+    if(html) { el.innerHTML = html; return; }
+    const item = items.find(x=>x.itadID===id);
+    el.textContent = item && item.priceTxt ? item.priceTxt : "Fora de venda nas lojas conhecidas";
+  });
+}
+
+$("#results").addEventListener("click", async e=>{
+  if(e.target.id==="closeRes"){ $("#results").innerHTML=""; $("#q").value=""; return; }
+  const b = e.target.closest("button[data-add]"); if(!b || b.disabled) return;
+  const g = Object.assign({}, lastResults[b.dataset.add]); if(!g.title) return;
+  if(isInList(g)) return;
+  b.disabled = true; b.classList.remove("add"); b.innerHTML = `<span class="spin"></span>`;
+  await addGame(g);
+  b.textContent="Na lista";
+});
+
+// Coloca um jogo na lista (da busca ou do Compartilhar)
+async function addGame(g){
+  if(isInList(g)){ toast("Esse jogo já está na sua lista"); return false; }
+  // Jogo da Steam: descobre o mesmo jogo na comparação reserva (CheapShark), pelo número da Steam e depois pelo nome exato
+  if(!g.gameID && g.steamAppID){
+    try{ const r = await withTimeout(cs("games?steamAppID="+g.steamAppID), 8000, null); if(r && r[0]) g.gameID = r[0].gameID; }catch(err){}
+    if(!g.gameID){ try{ const r = await withTimeout(cs("games?exact=1&limit=1&title="+encodeURIComponent(g.title)), 8000, null); if(r && r[0]) g.gameID = r[0].gameID; }catch(err){} }
+    if(!g.gameID) g.gameID = "steam-"+g.steamAppID; // só preço da Steam, sem histórico
+  }
+  if(!g.gameID && g.itadID) g.gameID = "itad-"+g.itadID;
+  if(isInList(g)) return false;
+  state.games.push(g); saveState();
+  toast("Adicionado: "+g.title);
+  render(); refreshItad(false); refreshDetails(false); refreshSteam(false); refreshReqs();
+  return true;
+}
+
+// ------------------------------------------------------------ receber jogo pelo botão Compartilhar
+// Links de loja que conseguimos reconhecer direto; o resto vira uma busca pelo nome
+async function itadInfo(id){
+  try{ const r = await withTimeout(getJSON(ITAD+"games/info/v2?id="+encodeURIComponent(id)), 8000, null); return r; }catch(e){ return null; }
+}
+function slugToName(slug){
+  return decodeURIComponent(slug||"").replace(/\.[a-z]+$/,"").replace(/[-_+]+/g," ").replace(/\b[0-9a-f]{6,}\b/gi,"").replace(/\s+/g," ").trim();
+}
+async function addByItad(id, fallbackQ){
+  const info = await itadInfo(id);
+  if(info && info.title){
+    const a = info.assets||{};
+    const appid = info.appid ? String(info.appid) : null;
+    const g = {gameID:null, steamAppID:appid, itadID:id, title:info.title, thumb:a.banner145||a.banner300||a.banner400||a.boxart||(appid?`https://cdn.akamai.steamstatic.com/steam/apps/${appid}/capsule_sm_120.jpg`:"")};
+    if(!appid) g.gameID = "itad-"+id;
+    return addGame(g);
+  }
+  if(fallbackQ) return searchShared(fallbackQ);
+  toast("Não consegui abrir esse jogo. Tente buscar pelo nome.");
+}
+async function addSteamApp(appid){
+  if(isInList({steamAppID:appid})) { toast("Esse jogo já está na sua lista"); return; }
+  let title = "", type = "game";
+  try{
+    const r = await withTimeout(getJSON("https://store.steampowered.com/api/appdetails?l=portuguese&cc="+state.settings.cc+"&appids="+appid), 10000, null);
+    const d = r && r[appid] && r[appid].success && r[appid].data;
+    if(d){ title = d.name; type = d.type || "game"; }
+  }catch(e){}
+  if(!title) return toast("Não consegui abrir esse jogo da Steam. Tente buscar pelo nome.");
+  if(type!=="game") toast("Isso é um conteúdo extra (DLC), mas vou acompanhar o preço mesmo assim.");
+  let iid = null; try{ const m = await withTimeout(itadIdsBySteam([appid]), 6000, {}); iid = m[appid]||null; }catch(e){}
+  return addGame({gameID:null, steamAppID:appid, itadID:iid, title, thumb:`https://cdn.akamai.steamstatic.com/steam/apps/${appid}/capsule_sm_120.jpg`});
+}
+function searchShared(q){
+  $("#q").value = q; window.scrollTo(0,0);
+  return runSearch(q, false, null, "Você compartilhou um jogo. Toque em + Adicionar no jogo certo:");
+}
+async function handleShared(text){
+  const t = String(text||"").trim(); if(!t) return;
+  closeSheet && $("#ov").classList.contains("open") && closeSheet();
+  const url = (t.match(/https?:\/\/[^\s"'<>]+/)||[])[0] || "";
+  toast("Recebido! Procurando o jogo…");
+  let m;
+  // Steam
+  if((m = url.match(/(?:store\.steampowered\.com|steamcommunity\.com)\/app\/(\d+)/))) return addSteamApp(m[1]);
+  // Xbox / Microsoft Store (código de 12 letras e números)
+  if((m = url.match(/(?:xbox\.com|microsoft\.com)\/.*?\b([0-9][a-z0-9]{11})\b/i))){
+    const code = m[1];
+    const slug = (url.match(/games\/store\/([^\/]+)\//)||[])[1];
+    try{
+      const r = await withTimeout(postJSON(ITAD+"lookup/id/shop/48/v1", [code.toUpperCase(), code.toLowerCase()]), 6000, {});
+      const id = r && (r[code.toUpperCase()] || r[code.toLowerCase()]);
+      if(id) return addByItad(id, slug && slug!=="x" ? slugToName(slug) : "");
+    }catch(e){}
+    if(slug && slug!=="x") return searchShared(slugToName(slug));
+  }
+  // Epic Games (o fim do link é o nome do jogo)
+  if((m = url.match(/epicgames\.com\/.*?\/p\/([^\/?#]+)/))){
+    try{
+      const r = await withTimeout(postJSON(ITAD+"lookup/id/shop/16/v1", [m[1]]), 6000, {});
+      if(r && r[m[1]]) return addByItad(r[m[1]], slugToName(m[1]));
+    }catch(e){}
+    return searchShared(slugToName(m[1]));
+  }
+  // Outras lojas: pega o nome que vem no link
+  const pats = [/nuuvem\.com\/.*?\/item\/([^\/?#]+)/, /gog\.com\/(?:[a-z]{2}\/)?game\/([^\/?#]+)/, /fanatical\.com\/.*?\/game\/([^\/?#]+)/,
+    /greenmangaming\.com\/games\/([^\/?#]+)/, /humblebundle\.com\/store\/([^\/?#]+)/, /isthereanydeal\.com\/game\/([^\/?#]+)/, /ea\.com\/.*?\/games\/[^\/]+\/([^\/?#]+)/, /store\.ubisoft\.com\/.*?\/([^\/?#]+)\/[0-9a-f]{24}/];
+  for(const re of pats){ if((m = url.match(re))) return searchShared(slugToName(m[1])); }
+  // Só texto (ou link desconhecido): usa o texto sem o link
+  const words = t.replace(url,"").replace(/["“”]/g,"").replace(/\s+/g," ").trim();
+  if(words.length>=2 && words.length<=80) return searchShared(words);
+  toast("Não reconheci esse link. Tente buscar o jogo pelo nome.");
+}
+window.onShared = handleShared;
+
+// ------------------------------------------------------------ importar lista de desejos
+function openSheet(html){ $("#sheet").innerHTML = html; $("#ov").classList.add("open"); }
+function closeSheet(){ $("#ov").classList.remove("open"); importing=false; }
+$("#ov").addEventListener("click", e=>{ if(e.target.id==="ov" && !importing) closeSheet(); });
+let importing = false;
+
+function openImport(){
+  openSheet(`<h2>Importar lista de desejos da Steam</h2>
+    <p>Cole o link do seu perfil da Steam (ou só o nome que aparece nele).</p>
+    <input id="prof" placeholder="steamcommunity.com/id/seunome" autocapitalize="off" autocorrect="off">
+    <p class="small">A lista de desejos precisa estar pública: Steam → seu perfil → Editar perfil → Privacidade → “Detalhes dos jogos”: Público.</p>
+    <div class="row"><button class="primary" id="doImport">Importar</button><button id="cancelImport">Cancelar</button></div>
+    <div id="impStatus"></div>`);
+  $("#cancelImport").onclick = closeSheet;
+  $("#doImport").onclick = runImport;
+}
+
+async function resolveSteamId(input){
+  input = input.trim();
+  let m = input.match(/profiles\/(\d{17})/); if(m) return m[1];
+  if(/^\d{17}$/.test(input)) return input;
+  m = input.match(/\/id\/([^\/?#\s]+)/);
+  const vanity = m ? m[1] : input.replace(/^@/,"");
+  if(!/^[A-Za-z0-9_-]{2,64}$/.test(vanity)) throw new Error("Não reconheci esse perfil.");
+  const r = await rawGet("https://steamcommunity.com/id/"+encodeURIComponent(vanity)+"/?xml=1");
+  const mm = r.body && r.body.match(/<steamID64>(\d{17})<\/steamID64>/);
+  if(!mm) throw new Error("Perfil não encontrado. Confira o nome no link do seu perfil.");
+  return mm[1];
+}
+
+async function runImport(){
+  const st = $("#impStatus"), btn=$("#doImport");
+  const val = $("#prof").value; if(!val.trim()) return;
+  importing = true; btn.disabled = true;
+  st.innerHTML = `<p><span class="spin"></span> Procurando seu perfil…</p>`;
+  try{
+    const sid = await resolveSteamId(val);
+    st.innerHTML = `<p><span class="spin"></span> Lendo sua lista de desejos…</p>`;
+    const wl = await getJSON("https://api.steampowered.com/IWishlistService/GetWishlist/v1/?steamid="+sid);
+    const apps = ((wl.response && wl.response.items) || []).map(i=>String(i.appid));
+    if(!apps.length) throw new Error("A lista veio vazia. Ela pode estar privada: deixe “Detalhes dos jogos” como Público na privacidade do perfil.");
+    const have = new Set(state.games.map(g=>String(g.steamAppID)));
+    const todo = apps.filter(a=>!have.has(a));
+    let added=0, miss=0;
+    st.innerHTML = `<p id="impTxt">${apps.length} jogos na lista. Adicionando ${todo.length} novos (leva ~1 segundo por jogo)…</p><div class="bar"><div id="impBar"></div></div>`;
+    for(let i=0;i<todo.length;i++){
+      if(!importing) break;
+      try{
+        const r = await cs("games?steamAppID="+todo[i]);
+        if(r && r[0]){
+          const x=r[0];
+          if(!state.games.some(g=>g.gameID===x.gameID)){ state.games.push({gameID:x.gameID, steamAppID:x.steamAppID||todo[i], title:x.external, thumb:x.thumb}); added++; }
+        } else miss++;
+      }catch(e){ miss++; }
+      $("#impBar") && ($("#impBar").style.width = Math.round((i+1)/todo.length*100)+"%");
+      $("#impTxt") && ($("#impTxt").textContent = `Adicionando… ${i+1} de ${todo.length}`);
+      if((i+1)%10===0){ saveState(); render(); }
+    }
+    saveState(); render();
+    st.innerHTML = `<p>${icon("check","c-ok")} Pronto! ${added} jogo${added===1?"":"s"} adicionado${added===1?"":"s"}.${miss?` ${miss} não têm dados de preço (geralmente ainda não lançados).`:""}</p>`;
+    btn.textContent="Fechar"; btn.disabled=false; btn.onclick=closeSheet; importing=false;
+    refreshItad(false); refreshDetails(false); refreshSteam(false);
+  }catch(err){
+    st.innerHTML = `<p style="color:var(--red)">${esc(err.message)}</p>`;
+    btn.disabled=false; importing=false;
+  }
+}
+
+// ------------------------------------------------------------ ajustes
+$("#btnCfg").onclick = ()=>{
+  let hour=10; try{ if(APP) hour=window.Android.getHour(); }catch(e){}
+  const hours = Array.from({length:18},(_,i)=>i+6).map(h=>`<option value="${h}" ${h===hour?"selected":""}>${String(h).padStart(2,"0")}:00</option>`).join("");
+  const gpInfo = cache.gp ? `${cache.gp.titles.length} jogos no catálogo (atualizado ${new Date(cache.gp.t).toLocaleDateString("pt-BR")})` : (busy.gp ? "carregando catálogo…" : "catálogo ainda não carregado");
+  openSheet(`<h2>Ajustes</h2>
+    <label for="cc">Região da loja Steam</label>
+    <select id="cc">${REGIONS.map(([v,t])=>`<option value="${v}" ${v===state.settings.cc?"selected":""}>${t}</option>`).join("")}</select>
+    <label class="check"><input type="checkbox" id="gpSub" ${state.settings.gamepass?"checked":""}> Eu assino o PC Game Pass</label>
+    <p class="small">Se marcado, jogos que estão no Game Pass aparecem como “Não compra”. ${esc(gpInfo)}</p>
+    ${APP?`<label for="hour">Horário da conferência diária</label><select id="hour">${hours}</select>
+    <div class="row"><button class="primary" id="tNotif">Testar notificação</button><button id="tCheck">Conferir preços agora</button></div>`:""}
+    <div class="row"><button id="tPC">${icon("pad")} Meu PC${state.settings.pc?" ✓":""}</button></div>
+    ${APP?"":`<p class="small">Quer receber aviso quando o preço cair? Os alertas por notificação ficam no app Android, que chega em breve na Play Store.</p>`}
+    <label class="check" ${APP?"":'style="display:none"'}><input type="checkbox" id="freeAl" ${state.settings.freeAlerts!==false?"checked":""}> Avisar quando aparecer jogo grátis</label>
+    <div class="row"><button id="tImport">${icon("download")} Importar lista de desejos da Steam</button><button id="tRefresh">${icon("refresh")} Atualizar preços</button></div>
+    <div class="row"><button id="tSources">${icon("pulse")} Testar fontes de preço</button></div>
+    <div id="srcOut" class="small"></div>
+    <p class="small" style="margin-top:18px">Como o veredito funciona: comparamos o desconto de agora (na Steam da sua região e nas outras lojas) com o maior desconto que o jogo já teve. Perto do recorde → compra. Longe dele → espera, principalmente se uma promoção oficial da Steam estiver chegando.</p>
+    <p class="small">Fontes: preços na moeda da sua região, lojas e plataforma de ativação pelo IsThereAnyDeal (só revendedoras autorizadas; mostramos Nuuvem, Steam, Epic, GOG, Microsoft Store, EA, Ubisoft Store, Battle.net, Humble, Fanatical e Green Man Gaming). Se ele estiver fora do ar, usamos o CheapShark (em US$ convertidos, com “≈”). Também: preço local da Steam, catálogo oficial do PC Game Pass e datas oficiais de promoção divulgadas pela Valve.</p>
+    <div class="row"><button id="closeCfg">Fechar</button></div>`);
+  $("#cc").onchange = e=>{ state.settings.cc=e.target.value; saveState(); saveFxForNotifications(); render(); refreshSteam(false); refreshItad(false); toast("Região alterada"); };
+  $("#gpSub").onchange = e=>{ state.settings.gamepass=e.target.checked; saveState(); render(); };
+  if(APP){
+    $("#hour").onchange = e=>{ window.Android.setHour(+e.target.value); toast("Horário salvo"); };
+    $("#tNotif").onclick = ()=>{ window.Android.testNotification(); toast("Notificação enviada"); };
+    $("#tCheck").onclick = ()=>{ window.Android.checkNow(); toast("Conferindo… o resultado chega como notificação"); };
+  }
+  $("#closeCfg").onclick = closeSheet;
+  $("#tSources").onclick = testSources;
+  $("#tPC").onclick = ()=>{ closeSheet(); openPC(); };
+  $("#freeAl").onchange = e=>{ state.settings.freeAlerts = e.target.checked; saveState(); toast(e.target.checked?"Vai avisar jogos grátis":"Não vai avisar jogos grátis"); };
+  $("#tImport").onclick = ()=>{ closeSheet(); openImport(); };
+  $("#tRefresh").onclick = ()=>{ closeSheet(); toast("Atualizando preços…"); refreshAll(true); };
+};
+
+// Testa cada fonte e mostra o resultado (ajuda a descobrir por que algo não carrega)
+async function testSources(){
+  const out = $("#srcOut");
+  const tests = [
+    ["Steam", ()=>rawGet("https://store.steampowered.com/api/storesearch/?l=portuguese&cc=br&term=portal")],
+    ["IsThereAnyDeal (busca)", ()=>rawGet(ITAD+"games/search/v1?results=1&title=portal")],
+    ["IsThereAnyDeal (preços)", ()=>rawPost(ITAD+"games/prices/v3?country=BR&shops="+SHOP_IDS, ["018d937f-590c-728b-ac35-38bcff85f086"])],
+    ["CheapShark", ()=>rawGet("https://www.cheapshark.com/api/1.0/games?limit=1&title=portal")],
+  ];
+  out.innerHTML = "";
+  for(const [name, fn] of tests){
+    const line = document.createElement("div"); line.style.marginTop="6px";
+    line.innerHTML = `<span class="spin"></span> ${esc(name)}…`; out.appendChild(line);
+    const t0 = Date.now();
+    const r = await withTimeout(fn(), 30000, {code:-1, body:"sem resposta em 30 s"});
+    const ms = ((Date.now()-t0)/1000).toFixed(1);
+    const ok = r.code===200;
+    line.innerHTML = `${ok?icon("check","c-ok"):icon("x","c-warn")} <b>${esc(name)}</b>: ${ok?"ok":"erro "+esc(r.code)} em ${ms} s${ok?"":`<br><span style="word-break:break-all">${esc(String(r.body||"").slice(0,160))}</span>`}`;
+  }
+  const v = document.createElement("div"); v.style.marginTop="8px"; v.textContent = "Versão 2.9 · mande um print disto se algo der erro."; out.appendChild(v);
+}
+
+$("#btnCfg").innerHTML = icon("gear");
+
+// Puxar a tela para baixo atualiza os preços (como no Instagram)
+(function(){
+  const P = $("#ptr"); P.innerHTML = icon("refresh");
+  let y0 = null, dy = 0;
+  window.addEventListener("touchstart", e=>{ if(window.scrollY<=0 && !$("#ov").classList.contains("open")) { y0 = e.touches[0].clientY; dy = 0; } }, {passive:true});
+  window.addEventListener("touchmove", e=>{ if(y0===null) return; dy = e.touches[0].clientY - y0; if(dy>0) P.style.top = Math.min(dy/2, 60) - 50 + "px"; }, {passive:true});
+  window.addEventListener("touchend", ()=>{
+    if(y0===null) return; y0 = null;
+    if(dy > 110){ P.style.top = "14px"; P.classList.add("go"); toast("Atualizando preços…");
+      refreshAll(true).finally(()=>{ P.classList.remove("go"); P.style.top = "-50px"; }); }
+    else P.style.top = "-50px";
+  });
+})();
+
+window.onBack = function(){
+  if($("#ov").classList.contains("open")){ if(!importing) closeSheet(); return true; }
+  if($("#results").innerHTML){ $("#results").innerHTML=""; return true; }
+  return false;
+};
+window.onAppResume = function(){ refreshAll(false); };
+
+// ------------------------------------------------------------ site: instalar na tela inicial
+if(!APP){
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+  let deferred=null;
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const showInstall = (html, onClick)=>{
+    if(standalone || localStorage.getItem("coe-install-x")) return;
+    const b=document.createElement("div"); b.id="installBar";
+    b.innerHTML=`<span>${html}</span><button id="instOk">Adicionar</button><button id="instX" aria-label="Fechar">✕</button>`;
+    document.body.appendChild(b);
+    b.querySelector("#instOk").onclick=onClick;
+    b.querySelector("#instX").onclick=()=>{ b.remove(); localStorage.setItem("coe-install-x","1"); };
+  };
+  window.addEventListener("beforeinstallprompt", e=>{
+    e.preventDefault(); deferred=e;
+    showInstall("Coloque o Compro ou Espero na sua tela inicial", async ()=>{
+      deferred.prompt(); try{ await deferred.userChoice; }catch(_){}
+      const b=$("#installBar"); if(b) b.remove();
+    });
+  });
+  if(/iphone|ipad/i.test(navigator.userAgent) && !standalone){
+    setTimeout(()=>showInstall("No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”", ()=>{ const b=$("#installBar"); if(b) b.remove(); localStorage.setItem("coe-install-x","1"); }), 4000);
+  }
+}
+
+// ------------------------------------------------------------ início
+loadAll();
+render();
+refreshAll(false);
+try{ if(!APP){ const q=new URLSearchParams(location.search); const sh=[q.get("title"),q.get("text"),q.get("url")].filter(Boolean).join(" ");
+  if(sh){ history.replaceState(null,"",location.pathname); setTimeout(()=>handleShared(sh), 300); } } }catch(e){}
+try{ if(APP && window.Android.takeShared){ const sh = window.Android.takeShared(); if(sh) setTimeout(()=>handleShared(sh), 300); } }catch(e){}
+})();
+</script>
+</body>
+</html>
