@@ -221,9 +221,10 @@
   .empty::before{content:"";position:absolute;inset:14px;
     background:url(logo_bg.png) center/contain no-repeat;opacity:.2;pointer-events:none;z-index:0}
   .empty > *{position:relative;z-index:1}
-  #installBar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;
+  #installBar{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:560px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;
     background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-  #installBar span{flex:1}
+  #installBar span{flex:1;color:var(--ink)}
+  body.has-install{padding-bottom:90px}
   #installBar button{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
   #instOk{background:var(--grad);color:#0b1205}
   #instX{background:transparent;color:var(--muted)}
@@ -1931,16 +1932,18 @@ if(!APP){
     if(standalone || localStorage.getItem("coe-install-x")) return;
     const b=document.createElement("div"); b.id="installBar";
     b.innerHTML=`<span>${html}</span><button id="instOk">Adicionar</button><button id="instX" aria-label="Fechar">✕</button>`;
-    document.body.appendChild(b);
+    document.body.appendChild(b); document.body.classList.add("has-install");
     b.querySelector("#instOk").onclick=onClick;
-    b.querySelector("#instX").onclick=()=>{ b.remove(); localStorage.setItem("coe-install-x","1"); };
+    b.querySelector("#instX").onclick=()=>{ b.remove(); document.body.classList.remove("has-install"); localStorage.setItem("coe-install-x","1"); };
   };
   window.addEventListener("beforeinstallprompt", e=>{
     e.preventDefault(); deferred=e;
-    showInstall("Coloque o Compro ou Espero na sua tela inicial", async ()=>{
+    showInstall(/android|iphone|ipad|mobile/i.test(navigator.userAgent) ? "Coloque o Compro ou Espero na sua tela inicial" : "Instale o Compro ou Espero no seu PC, com ícone igual a um programa", async ()=>{
       deferred.prompt(); try{ await deferred.userChoice; }catch(_){}
-      const b=$("#installBar"); if(b) b.remove();
+      const b=$("#installBar"); if(b) b.remove(); document.body.classList.remove("has-install");
     });
+  });
+  window.addEventListener("appinstalled", ()=>{ const b=$("#installBar"); if(b) b.remove(); document.body.classList.remove("has-install");
   });
   if(/iphone|ipad/i.test(navigator.userAgent) && !standalone){
     setTimeout(()=>showInstall("No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”", ()=>{ const b=$("#installBar"); if(b) b.remove(); localStorage.setItem("coe-install-x","1"); }), 4000);
